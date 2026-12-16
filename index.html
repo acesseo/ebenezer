@@ -1,0 +1,2677 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escola de Música Ebenezer Music | Aulas de Música</title>
+  <meta name="description" content="Escola de Música Ebenezer Music — Aulas personalizadas de Bateria, Técnica Vocal, Guitarra, Violão, Violino e Teclado para todas as idades e níveis." />
+
+  <!-- Google Fonts: Inter, Plus Jakarta Sans, Oswald & Pacifico -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&family=Pacifico&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            condensed: ['Oswald', 'sans-serif'],
+            script: ['Pacifico', 'cursive'],
+          },
+          colors: {
+            ebenezer: {
+              blue: '#0D3B8E',
+              blueBright: '#1557C0',
+              blueDark: '#092B68',
+              blueLight: '#EEF5FF',
+              red: '#DC2626',
+              redDark: '#B91C1C',
+              redLight: '#FEF2F2',
+            }
+          },
+          boxShadow: {
+            'studio': '0 12px 36px -8px rgba(13, 59, 142, 0.08), 0 4px 12px -2px rgba(17, 24, 39, 0.04)',
+            'studio-hover': '0 22px 48px -10px rgba(13, 59, 142, 0.16), 0 8px 20px -4px rgba(220, 38, 38, 0.10)',
+            'cta-red': '0 12px 28px -6px rgba(220, 38, 38, 0.42)',
+            'cta-blue': '0 12px 28px -6px rgba(13, 59, 142, 0.36)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       PURE STUDIO WHITE BASE & CUSTOM ANIMATIONS
+       ========================================================================== */
+    body {
+      background-color: #FFFFFF;
+      color: #111827;
+      overflow-x: hidden;
+    }
+
+    /* Animated "Saiba Mais" Button System */
+    .btn-saiba-mais {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.625rem;
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, background-color 0.25s ease;
+      will-change: transform;
+    }
+
+    .btn-saiba-mais:hover {
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    .btn-saiba-mais:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Continuous Diagonal Shimmer Sweep */
+    .btn-saiba-mais::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -75%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.38) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: rotate(24deg);
+      animation: shimmerSweep 3.4s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes shimmerSweep {
+      0% {
+        left: -75%;
+      }
+      45%, 100% {
+        left: 145%;
+      }
+    }
+
+    /* Continuous Concentric Pulse Ring Wrapper */
+    .pulse-ring-wrapper {
+      position: relative;
+      display: inline-flex;
+    }
+
+    .pulse-ring-wrapper::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      border: 2px solid rgba(220, 38, 38, 0.45);
+      animation: pulseRing 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+      pointer-events: none;
+    }
+
+    .pulse-ring-blue::before {
+      border-color: rgba(13, 59, 142, 0.35);
+    }
+
+    @keyframes pulseRing {
+      0% {
+        transform: scale(1);
+        opacity: 0.85;
+      }
+      75%, 100% {
+        transform: scale(1.14, 1.32);
+        opacity: 0;
+      }
+    }
+
+    /* Subtle Floating Animation for Studio Musical Notes */
+    @keyframes floatGentle {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-6px) rotate(2deg);
+      }
+    }
+
+    .animate-float-gentle {
+      animation: floatGentle 4.5s ease-in-out infinite;
+    }
+
+    /* Card Image Zoom & Studio Frame Polish */
+    .course-card:hover .instrument-visual {
+      transform: scale(1.035);
+    }
+
+    .instrument-visual {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Reveal on Scroll Utility */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Horizontal Carousel Smooth Track */
+    #depoimentos-track {
+      display: flex;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      touch-action: pan-y;
+    }
+
+    #depoimentos-track.is-dragging {
+      transition: none;
+      cursor: grabbing;
+    }
+
+    /* Album Gallery Modal & Lightbox Transitions */
+    .album-photo-card {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .album-photo-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .album-photo-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .album-photo-card img {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Custom Scrollbar for Album Modal */
+    .album-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+    .album-scroll::-webkit-scrollbar-track {
+      background: #F8FAFC;
+    }
+    .album-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    .album-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900 antialiased selection:bg-ebenezer-blue selection:text-white">
+
+  <!-- ========================================================================
+       STICKY NAVIGATION HEADER (PURE STUDIO WHITE)
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-100 transition-shadow duration-300" id="main-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 sm:h-24">
+
+        <!-- Revitalized Vector Brand Logo (No Assembleia de Deus text/emblem) -->
+        <a href="#inicio" class="flex items-center group focus:outline-none" aria-label="Escola de Música Ebenezer Music - Início">
+          <svg class="h-12 sm:h-14 w-auto transition-transform duration-300 group-hover:scale-[1.02]" viewBox="0 0 430 132" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="headerLogoTitle">
+            <title id="headerLogoTitle">Logo Revitalizada Escola de Música Ebenezer Music</title>
+            <defs>
+              <linearGradient id="ebenezerBlueGrad" x1="12" y1="18" x2="112" y2="118" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1557C0" />
+                <stop offset="100%" stop-color="#0D3B8E" />
+              </linearGradient>
+              <linearGradient id="ebenezerRedGrad" x1="48" y1="12" x2="96" y2="92" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#EF4444" />
+                <stop offset="100%" stop-color="#DC2626" />
+              </linearGradient>
+              <filter id="logoSoftShadow" x="-10%" y="-10%" width="120%" height="125%">
+                <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#0D3B8E" flood-opacity="0.14" />
+              </filter>
+            </defs>
+
+            <!-- Revitalized Royal Blue Incomplete Ring -->
+            <path d="M 82 23.5 A 45 45 0 1 0 107.5 46.5"
+                  stroke="url(#ebenezerBlueGrad)"
+                  stroke-width="14.5"
+                  stroke-linecap="round"
+                  filter="url(#logoSoftShadow)" />
+
+            <!-- Revitalized Crimson Red Eighth Musical Note (Colcheia) -->
+            <g filter="url(#logoSoftShadow)">
+              <ellipse cx="62" cy="76" rx="18.5" ry="14" transform="rotate(-22 62 76)" fill="url(#ebenezerRedGrad)" />
+              <ellipse cx="57" cy="72" rx="6.5" ry="3.5" transform="rotate(-22 57 72)" fill="#FFFFFF" fill-opacity="0.28" />
+              <path d="M 76.5 72 L 86 11 C 94 21, 108 31, 105 51 C 103 60, 97 65, 93 66 C 96 56, 96 42, 87 34 L 79.5 76 Z"
+                    fill="url(#ebenezerRedGrad)" />
+            </g>
+
+            <!-- Subtitle: ESCOLA DE MÚSICA -->
+            <text x="130" y="37"
+                  fill="#0D3B8E"
+                  font-family="'Oswald', 'Plus Jakarta Sans', sans-serif"
+                  font-weight="700"
+                  font-size="21.5"
+                  letter-spacing="1.6">ESCOLA DE MÚSICA</text>
+
+            <!-- Main Wordmark: EBENEZER -->
+            <text x="128" y="96"
+                  fill="#DC2626"
+                  font-family="'Oswald', 'Plus Jakarta Sans', sans-serif"
+                  font-weight="700"
+                  font-size="64"
+                  letter-spacing="1.2">EBENEZER</text>
+
+            <!-- Overlapping Script Accent: Music -->
+            <text x="276" y="114"
+                  stroke="#FFFFFF"
+                  stroke-width="6"
+                  stroke-linejoin="round"
+                  font-family="'Pacifico', cursive"
+                  font-size="34"
+                  transform="rotate(-4 325 104)">Music</text>
+            <text x="276" y="114"
+                  fill="#1557C0"
+                  font-family="'Pacifico', cursive"
+                  font-size="34"
+                  transform="rotate(-4 325 104)">Music</text>
+          </svg>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center space-x-8" aria-label="Navegação Principal">
+          <a href="#cursos" class="text-sm font-semibold text-gray-700 hover:text-ebenezer-blue transition-colors">Cursos</a>
+          <button type="button" data-open-album="violao" class="text-sm font-semibold text-gray-700 hover:text-ebenezer-blue transition-colors">Álbum de Alunos</button>
+          <a href="#depoimentos" class="text-sm font-semibold text-gray-700 hover:text-ebenezer-blue transition-colors">Depoimentos</a>
+          <a href="#contato" class="text-sm font-semibold text-gray-700 hover:text-ebenezer-blue transition-colors">Contato</a>
+        </nav>
+
+        <!-- Header Animated CTA Button -->
+        <div class="hidden sm:flex items-center">
+          <div class="pulse-ring-wrapper">
+            <a href="https://wa.me/5531999218261?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20da%20Escola%20de%20M%C3%BAsica%20Ebenezer%20Music."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn-saiba-mais rounded-full bg-ebenezer-red hover:bg-ebenezer-redDark text-white font-display font-bold text-sm px-6 py-3 shadow-cta-red">
+              <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.93 9.93 0 0 0 4.843 1.258h.004c5.515 0 9.968-4.453 9.968-9.969A9.927 9.927 0 0 0 19.08 4.92 9.914 9.914 0 0 0 12.031 2zm5.822 14.273c-.246.693-1.428 1.326-1.992 1.409-.513.076-1.162.108-1.875-.118-.434-.138-.991-.322-1.703-.63-2.996-1.293-4.953-4.312-5.103-4.512-.15-.2-1.219-1.621-1.219-3.093 0-1.472.771-2.196 1.045-2.496.274-.3.598-.375.797-.375.199 0 .399.002.573.01.184.009.43-.07.673.514.249.599.847 2.07.922 2.22.075.15.125.325.025.524-.1.2-.15.325-.299.5-.15.175-.314.39-.449.524-.15.15-.306.312-.131.612.175.3.776 1.281 1.667 2.075 1.146 1.022 2.112 1.339 2.411 1.489.299.15.474.125.648-.075.175-.2.748-.874.948-1.174.199-.3.399-.25.673-.15.274.1 1.745.823 2.044.973.299.15.499.225.573.35.075.125.075.724-.171 1.417z"/>
+              </svg>
+              <span>Saiba Mais</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn"
+                type="button"
+                class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-gray-700 hover:text-ebenezer-blue hover:bg-slate-100 focus:outline-none transition-colors"
+                aria-controls="mobile-menu"
+                aria-expanded="false"
+                aria-label="Abrir menu de navegação">
+          <svg id="icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+      <a href="#cursos" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-gray-800 hover:bg-ebenezer-blueLight hover:text-ebenezer-blue">Cursos</a>
+      <button type="button" data-open-album="violao" class="mobile-nav-link w-full text-left block px-4 py-3 rounded-xl text-base font-semibold text-gray-800 hover:bg-ebenezer-blueLight hover:text-ebenezer-blue">Álbum de Alunos</button>
+      <a href="#depoimentos" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-gray-800 hover:bg-ebenezer-blueLight hover:text-ebenezer-blue">Depoimentos</a>
+      <a href="#contato" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-gray-800 hover:bg-ebenezer-blueLight hover:text-ebenezer-blue">Contato</a>
+      <div class="pt-3 px-2">
+        <a href="https://wa.me/5531999218261?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20da%20Escola%20de%20M%C3%BAsica%20Ebenezer%20Music."
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn-saiba-mais w-full rounded-full bg-ebenezer-red hover:bg-ebenezer-redDark text-white font-display font-bold text-base py-3.5 shadow-cta-red">
+          <span>Saiba Mais no WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         HERO SECTION (PURE WHITE STUDIO CANVAS)
+         ====================================================================== -->
+    <section id="inicio" class="relative bg-white pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden">
+      <!-- Subtle Floating Studio Musical Notes -->
+      <svg class="hidden lg:block absolute top-14 left-10 w-10 h-10 text-ebenezer-blue/10 animate-float-gentle pointer-events-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+      </svg>
+      <svg class="hidden lg:block absolute bottom-16 right-12 w-12 h-12 text-ebenezer-red/10 animate-float-gentle pointer-events-none" style="animation-delay: 1.5s;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M21 3v12.5a3.5 3.5 0 1 1-2-3.163V6.47l-9 2.25v8.78a3.5 3.5 0 1 1-2-3.163V5l13-2z" />
+      </svg>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+
+          <!-- Studio Pill Badge -->
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ebenezer-blueLight border border-ebenezer-blue/15 text-ebenezer-blue text-xs sm:text-sm font-bold tracking-wide mb-7">
+            <span class="w-2 h-2 rounded-full bg-ebenezer-red animate-ping"></span>
+            <span>Matrículas Abertas • Aulas Práticas e Personalizadas</span>
+          </div>
+
+          <!-- Revitalized Centered Brand Showcase -->
+          <div class="flex justify-center mb-7">
+            <svg class="w-full max-w-[340px] sm:max-w-[430px] h-auto" viewBox="0 0 430 132" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="heroLogoTitle">
+              <title id="heroLogoTitle">Escola de Música Ebenezer Music</title>
+              <path d="M 82 23.5 A 45 45 0 1 0 107.5 46.5"
+                    stroke="url(#ebenezerBlueGrad)"
+                    stroke-width="14.5"
+                    stroke-linecap="round"
+                    filter="url(#logoSoftShadow)" />
+              <g filter="url(#logoSoftShadow)">
+                <ellipse cx="62" cy="76" rx="18.5" ry="14" transform="rotate(-22 62 76)" fill="url(#ebenezerRedGrad)" />
+                <ellipse cx="57" cy="72" rx="6.5" ry="3.5" transform="rotate(-22 57 72)" fill="#FFFFFF" fill-opacity="0.28" />
+                <path d="M 76.5 72 L 86 11 C 94 21, 108 31, 105 51 C 103 60, 97 65, 93 66 C 96 56, 96 42, 87 34 L 79.5 76 Z"
+                      fill="url(#ebenezerRedGrad)" />
+              </g>
+              <text x="130" y="37"
+                    fill="#0D3B8E"
+                    font-family="'Oswald', 'Plus Jakarta Sans', sans-serif"
+                    font-weight="700"
+                    font-size="21.5"
+                    letter-spacing="1.6">ESCOLA DE MÚSICA</text>
+              <text x="128" y="96"
+                    fill="#DC2626"
+                    font-family="'Oswald', 'Plus Jakarta Sans', sans-serif"
+                    font-weight="700"
+                    font-size="64"
+                    letter-spacing="1.2">EBENEZER</text>
+              <text x="276" y="114"
+                    stroke="#FFFFFF"
+                    stroke-width="6"
+                    stroke-linejoin="round"
+                    font-family="'Pacifico', cursive"
+                    font-size="34"
+                    transform="rotate(-4 325 104)">Music</text>
+              <text x="276" y="114"
+                    fill="#1557C0"
+                    font-family="'Pacifico', cursive"
+                    font-size="34"
+                    transform="rotate(-4 325 104)">Music</text>
+            </svg>
+          </div>
+
+          <!-- Main Headline -->
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.4rem] text-gray-900 tracking-tight leading-[1.15] mb-6">
+            Desperte o Músico que Existe em Você com Aulas Práticas
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-base sm:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed mb-9">
+            Aprenda <strong class="font-semibold text-gray-900">Bateria, Técnica Vocal, Guitarra, Violão, Violino ou Teclado</strong> com acompanhamento individualizado para todas as idades, do nível iniciante ao avançado.
+          </p>
+
+          <!-- Primary & Secondary Hero Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
+            <div class="pulse-ring-wrapper w-full sm:w-auto justify-center">
+              <a href="https://wa.me/5531999218261?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20da%20Escola%20de%20M%C3%BAsica%20Ebenezer%20Music."
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="btn-saiba-mais w-full sm:w-auto rounded-full bg-ebenezer-red hover:bg-ebenezer-redDark text-white font-display font-bold text-base sm:text-lg px-9 py-4 shadow-cta-red">
+                <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.93 9.93 0 0 0 4.843 1.258h.004c5.515 0 9.968-4.453 9.968-9.969A9.927 9.927 0 0 0 19.08 4.92 9.914 9.914 0 0 0 12.031 2zm5.822 14.273c-.246.693-1.428 1.326-1.992 1.409-.513.076-1.162.108-1.875-.118-.434-.138-.991-.322-1.703-.63-2.996-1.293-4.953-4.312-5.103-4.512-.15-.2-1.219-1.621-1.219-3.093 0-1.472.771-2.196 1.045-2.496.274-.3.598-.375.797-.375.199 0 .399.002.573.01.184.009.43-.07.673.514.249.599.847 2.07.922 2.22.075.15.125.325.025.524-.1.2-.15.325-.299.5-.15.175-.314.39-.449.524-.15.15-.306.312-.131.612.175.3.776 1.281 1.667 2.075 1.146 1.022 2.112 1.339 2.411 1.489.299.15.474.125.648-.075.175-.2.748-.874.948-1.174.199-.3.399-.25.673-.15.274.1 1.745.823 2.044.973.299.15.499.225.573.35.075.125.075.724-.171 1.417z"/>
+                </svg>
+                <span>Saiba Mais</span>
+              </a>
+            </div>
+
+            <a href="#cursos"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-ebenezer-blueLight text-ebenezer-blue border-2 border-ebenezer-blue/25 hover:border-ebenezer-blue font-display font-bold text-base px-8 py-3.5 transition-all duration-200">
+              <span>Conhecer os Cursos</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Clean Course Quick-Jump Pills -->
+          <div class="mt-12 pt-8 border-t border-slate-100 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+            <a href="#curso-bateria" class="px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-ebenezer-blue text-xs sm:text-sm font-semibold text-gray-700 hover:text-ebenezer-blue transition-colors shadow-2xs">Bateria</a>
+            <a href="#curso-vocal" class="px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-ebenezer-red text-xs sm:text-sm font-semibold text-gray-700 hover:text-ebenezer-red transition-colors shadow-2xs">Técnica Vocal</a>
+            <a href="#curso-guitarra" class="px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-ebenezer-blue text-xs sm:text-sm font-semibold text-gray-700 hover:text-ebenezer-blue transition-colors shadow-2xs">Guitarra</a>
+            <a href="#curso-violao" class="px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-ebenezer-red text-xs sm:text-sm font-semibold text-gray-700 hover:text-ebenezer-red transition-colors shadow-2xs">Violão</a>
+            <a href="#curso-violino" class="px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-ebenezer-blue text-xs sm:text-sm font-semibold text-gray-700 hover:text-ebenezer-blue transition-colors shadow-2xs">Violino</a>
+            <a href="#curso-teclado" class="px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-ebenezer-red text-xs sm:text-sm font-semibold text-gray-700 hover:text-ebenezer-red transition-colors shadow-2xs">Teclado</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         COURSES SHOWCASE SECTION (6 INSTRUMENTS ON PURE WHITE STUDIO CARDS)
+         ====================================================================== -->
+    <section id="cursos" class="bg-white py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 reveal-section">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-ebenezer-red mb-2">Nossas Modalidades</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-gray-900 tracking-tight mb-4">
+            Escolha Seu Instrumento
+          </h2>
+          <p class="text-base sm:text-lg text-gray-600">
+            Aulas práticas em ambiente acolhedor, com foco na sua evolução musical desde o primeiro dia. Clique em <strong class="font-semibold text-gray-900">Álbum de Alunos</strong> para ver fotos das aulas.
+          </p>
+        </div>
+
+        <!-- Symmetric 3x2 Responsive Grid (1 col mobile, 2 cols tablet, 3 cols desktop) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
+
+          <!-- ================================================================
+               1. CURSO DE BATERIA
+               ================================================================ -->
+          <article id="curso-bateria" class="course-card reveal-section bg-white rounded-3xl border border-slate-200/90 shadow-studio hover:shadow-studio-hover hover:border-ebenezer-blue/40 transition-all duration-300 flex flex-col overflow-hidden">
+            <div data-open-album="bateria" role="button" tabindex="0" aria-label="Abrir álbum de fotos dos alunos de Bateria" class="relative bg-white aspect-[4/3] w-full flex items-center justify-center p-5 border-b border-slate-100 overflow-hidden cursor-pointer group/img">
+              <span class="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-ebenezer-blueLight text-ebenezer-blue text-xs font-bold">
+                Ritmo &amp; Percussão
+              </span>
+
+              <span class="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-white/95 border border-slate-200 text-gray-700 group-hover/img:bg-ebenezer-blue group-hover/img:text-white group-hover/img:border-ebenezer-blue text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>Ver Fotos</span>
+              </span>
+
+              <img src="bateria.jpg"
+                   alt="Aluno aprendendo a tocar bateria na Escola de Música Ebenezer Music"
+                   class="instrument-visual w-full h-full object-contain bg-white"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+
+              <div class="instrument-visual w-full h-full bg-white items-center justify-center" style="display: none;">
+                <svg class="w-full h-full max-h-60" viewBox="0 0 360 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração de aluno aprendendo bateria em fundo branco">
+                  <ellipse cx="180" cy="236" rx="125" ry="10" fill="#F1F5F9" />
+                  <circle cx="215" cy="64" r="20" fill="#FDBA74" />
+                  <path d="M196 58 C196 42, 232 40, 234 58 C226 52, 206 52, 196 58 Z" fill="#1E293B" />
+                  <path d="M188 92 C194 84, 234 84, 240 92 L246 154 L184 154 Z" fill="#0D3B8E" />
+                  <path d="M190 96 L154 128 L174 140" stroke="#0D3B8E" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M236 96 L262 126 L242 138" stroke="#0D3B8E" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+                  <line x1="172" y1="140" x2="124" y2="112" stroke="#D97706" stroke-width="3.5" stroke-linecap="round" />
+                  <line x1="244" y1="138" x2="210" y2="118" stroke="#D97706" stroke-width="3.5" stroke-linecap="round" />
+                  <line x1="94" y1="100" x2="94" y2="232" stroke="#64748B" stroke-width="4" stroke-linecap="round" />
+                  <ellipse cx="94" cy="98" rx="34" ry="7" fill="#FACC15" stroke="#CA8A04" stroke-width="2" />
+                  <line x1="274" y1="88" x2="274" y2="232" stroke="#64748B" stroke-width="4" stroke-linecap="round" />
+                  <ellipse cx="274" cy="86" rx="38" ry="8" transform="rotate(10 274 86)" fill="#FACC15" stroke="#CA8A04" stroke-width="2" />
+                  <rect x="122" y="144" width="46" height="24" rx="4" fill="#DC2626" stroke="#1E293B" stroke-width="2.5" />
+                  <rect x="150" y="114" width="38" height="26" rx="4" fill="#DC2626" stroke="#1E293B" stroke-width="2.5" />
+                  <rect x="194" y="114" width="38" height="26" rx="4" fill="#DC2626" stroke="#1E293B" stroke-width="2.5" />
+                  <circle cx="192" cy="194" r="38" fill="#DC2626" stroke="#1E293B" stroke-width="4" />
+                  <circle cx="192" cy="194" r="31" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+                  <text x="192" y="198" text-anchor="middle" fill="#0D3B8E" font-family="'Oswald', sans-serif" font-weight="700" font-size="13">EBENEZER</text>
+                  <path d="M72 72 Q64 62 72 52" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M298 64 Q306 54 298 44" stroke="#0D3B8E" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-bold text-2xl text-gray-900 mb-2.5">Aulas de Bateria</h3>
+                <p class="text-sm sm:text-base text-gray-600 leading-relaxed mb-6">
+                  Desenvolva coordenação motora, leitura rítmica, viradas e grooves em diversos estilos musicais com prática direta no instrumento.
+                </p>
+              </div>
+
+              <div class="space-y-2.5">
+                <button type="button"
+                        data-open-album="bateria"
+                        class="w-full rounded-2xl bg-ebenezer-blueLight hover:bg-ebenezer-blue text-ebenezer-blue hover:text-white font-display font-bold text-sm py-3 px-5 transition-colors flex items-center justify-center gap-2">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  <span>Álbum de Alunos</span>
+                </button>
+
+                <a href="https://wa.me/5531999218261?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20de%20Bateria%20na%20Escola%20de%20M%C3%BAsica%20Ebenezer%20Music."
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn-saiba-mais w-full rounded-2xl bg-ebenezer-red hover:bg-ebenezer-redDark text-white font-display font-bold text-base py-3.5 px-6 shadow-cta-red">
+                  <span>Saiba Mais</span>
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ================================================================
+               2. CURSO DE TÉCNICA VOCAL
+               ================================================================ -->
+          <article id="curso-vocal" class="course-card reveal-section bg-white rounded-3xl border border-slate-200/90 shadow-studio hover:shadow-studio-hover hover:border-ebenezer-red/40 transition-all duration-300 flex flex-col overflow-hidden">
+            <div data-open-album="vocal" role="button" tabindex="0" aria-label="Abrir álbum de fotos dos alunos de Técnica Vocal" class="relative bg-white aspect-[4/3] w-full flex items-center justify-center p-5 border-b border-slate-100 overflow-hidden cursor-pointer group/img">
+              <span class="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-ebenezer-redLight text-ebenezer-red text-xs font-bold">
+                Canto &amp; Expressão
+              </span>
+
+              <span class="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-white/95 border border-slate-200 text-gray-700 group-hover/img:bg-ebenezer-red group-hover/img:text-white group-hover/img:border-ebenezer-red text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>Ver Fotos</span>
+              </span>
+
+              <img src="vocal.jpg"
+                   alt="Aluna praticando técnica vocal no microfone na Escola de Música Ebenezer Music"
+                   class="instrument-visual w-full h-full object-contain bg-white"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+
+              <div class="instrument-visual w-full h-full bg-white items-center justify-center" style="display: none;">
+                <svg class="w-full h-full max-h-60" viewBox="0 0 360 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração de aluna praticando técnica vocal em fundo branco">
+                  <ellipse cx="180" cy="236" rx="115" ry="10" fill="#F1F5F9" />
+                  <path d="M186 56 C186 38, 232 38, 234 62 L238 118 L184 118 Z" fill="#1E293B" />
+                  <circle cx="208" cy="68" r="21" fill="#FDBA74" />
+                  <path d="M198 73 Q204 79 210 73" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M182 96 C188 88, 228 88, 234 96 L242 184 L176 184 Z" fill="#DC2626" />
+                  <rect x="188" y="184" width="16" height="48" rx="6" fill="#1E293B" />
+                  <rect x="212" y="184" width="16" height="48" rx="6" fill="#1E293B" />
+                  <path d="M186 102 L152 126 L168 106" stroke="#DC2626" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+                  <line x1="138" y1="98" x2="138" y2="234" stroke="#475569" stroke-width="4.5" stroke-linecap="round" />
+                  <line x1="118" y1="234" x2="158" y2="234" stroke="#475569" stroke-width="5" stroke-linecap="round" />
+                  <line x1="138" y1="102" x2="174" y2="82" stroke="#475569" stroke-width="4" stroke-linecap="round" />
+                  <circle cx="179" cy="79" r="9" fill="#94A3B8" stroke="#334155" stroke-width="2" />
+                  <path d="M156 54 L156 36 L168 32 L168 50" stroke="#0D3B8E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="153" cy="54" r="3.5" fill="#0D3B8E" />
+                  <circle cx="165" cy="50" r="3.5" fill="#0D3B8E" />
+                  <path d="M248 52 L248 36" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" />
+                  <circle cx="245" cy="52" r="3.5" fill="#DC2626" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-bold text-2xl text-gray-900 mb-2.5">Técnica Vocal</h3>
+                <p class="text-sm sm:text-base text-gray-600 leading-relaxed mb-6">
+                  Domine respiração diafragmática, afinação, projeção vocal, extensão e interpretação com saúde e segurança para cantar qualquer repertório.
+                </p>
+              </div>
+
+              <div class="space-y-2.5">
+                <button type="button"
+                        data-open-album="vocal"
+                        class="w-full rounded-2xl bg-ebenezer-redLight hover:bg-ebenezer-red text-ebenezer-red hover:text-white font-display font-bold text-sm py-3 px-5 transition-colors flex items-center justify-center gap-2">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  <span>Álbum de Alunos</span>
+                </button>
+
+                <a href="https://wa.me/5531999218261?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20de%20T%C3%A9cnica%20Vocal%20na%20Escola%20de%20M%C3%BAsica%20Ebenezer%20Music."
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn-saiba-mais w-full rounded-2xl bg-ebenezer-red hover:bg-ebenezer-redDark text-white font-display font-bold text-base py-3.5 px-6 shadow-cta-red">
+                  <span>Saiba Mais</span>
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ================================================================
+               3. CURSO DE GUITARRA
+               ================================================================ -->
+          <article id="curso-guitarra" class="course-card reveal-section bg-white rounded-3xl border border-slate-200/90 shadow-studio hover:shadow-studio-hover hover:border-ebenezer-blue/40 transition-all duration-300 flex flex-col overflow-hidden">
+            <div data-open-album="guitarra" role="button" tabindex="0" aria-label="Abrir álbum de fotos dos alunos de Guitarra" class="relative bg-white aspect-[4/3] w-full flex items-center justify-center p-5 border-b border-slate-100 overflow-hidden cursor-pointer group/img">
+              <span class="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-ebenezer-blueLight text-ebenezer-blue text-xs font-bold">
+                Solos &amp; Harmonia
+              </span>
+
+              <span class="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-white/95 border border-slate-200 text-gray-700 group-hover/img:bg-ebenezer-blue group-hover/img:text-white group-hover/img:border-ebenezer-blue text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>Ver Fotos</span>
+              </span>
+
+              <img src="guitarra.jpg"
+                   alt="Aluno aprendendo guitarra elétrica na Escola de Música Ebenezer Music"
+                   class="instrument-visual w-full h-full object-contain bg-white"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+
+              <div class="instrument-visual w-full h-full bg-white items-center justify-center" style="display: none;">
+                <svg class="w-full h-full max-h-60" viewBox="0 0 360 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração de aluno aprendendo guitarra em fundo branco">
+                  <ellipse cx="180" cy="236" rx="115" ry="10" fill="#F1F5F9" />
+                  <circle cx="176" cy="58" r="21" fill="#FDBA74" />
+                  <path d="M155 54 C156 34, 196 34, 197 54 C188 47, 166 47, 155 54 Z" fill="#0F172A" />
+                  <path d="M148 86 C154 78, 198 78, 204 86 L210 176 L142 176 Z" fill="#0D3B8E" />
+                  <rect x="154" y="176" width="17" height="56" rx="6" fill="#1E293B" />
+                  <rect x="181" y="176" width="17" height="56" rx="6" fill="#1E293B" />
+                  <g transform="rotate(-18 180 140)">
+                    <path d="M118 122 C102 122, 96 144, 110 156 C122 166, 152 164, 164 150 C172 140, 168 122, 152 122 L144 130 L132 122 Z" fill="#DC2626" stroke="#991B1B" stroke-width="2" />
+                    <path d="M124 132 C116 132, 114 146, 122 150 L146 150 L146 132 Z" fill="#FFFFFF" />
+                    <rect x="164" y="135" width="96" height="9" rx="2" fill="#92400E" />
+                    <path d="M260 133 L282 130 L284 146 L260 144 Z" fill="#DC2626" />
+                    <line x1="126" y1="138" x2="276" y2="138" stroke="#E2E8F0" stroke-width="1.5" />
+                    <line x1="126" y1="142" x2="276" y2="142" stroke="#E2E8F0" stroke-width="1.5" />
+                  </g>
+                  <path d="M150 92 L134 134 L152 144" stroke="#0D3B8E" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M202 92 L228 118 L244 114" stroke="#0D3B8E" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M276 88 L286 78 L294 86 L304 74" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-bold text-2xl text-gray-900 mb-2.5">Aulas de Guitarra</h3>
+                <p class="text-sm sm:text-base text-gray-600 leading-relaxed mb-6">
+                  Aprenda escalas, improvisação, técnicas de palhetada, bends, acordes modernos e timbres para tocar em bandas e apresentações.
+                </p>
+              </div>
+
+              <div class="space-y-2.5">
+                <button type="button"
+                        data-open-album="guitarra"
+                        class="w-full rounded-2xl bg-ebenezer-blueLight hover:bg-ebenezer-blue text-ebenezer-blue hover:text-white font-display font-bold text-sm py-3 px-5 transition-colors flex items-center justify-center gap-2">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  <span>Álbum de Alunos</span>
+                </button>
+
+                <a href="https://wa.me/5531999218261?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20de%20Guitarra%20na%20Escola%20de%20M%C3%BAsica%20Ebenezer%20Music."
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn-saiba-mais w-full rounded-2xl bg-ebenezer-red hover:bg-ebenezer-redDark text-white font-display font-bold text-base py-3.5 px-6 shadow-cta-red">
+                  <span>Saiba Mais</span>
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ================================================================
+               4. CURSO DE VIOLÃO (WITH INTERACTIVE ALBUM - CLEAN BUTTON WITHOUT COUNT)
+               ================================================================ -->
+          <article id="curso-violao" class="course-card reveal-section bg-white rounded-3xl border border-slate-200/90 shadow-studio hover:shadow-studio-hover hover:border-ebenezer-red/40 transition-all duration-300 flex flex-col overflow-hidden">
+            <div data-open-album="violao" role="button" tabindex="0" aria-label="Abrir álbum de fotos dos alunos de Violão" class="relative bg-white aspect-[4/3] w-full flex items-center justify-center p-5 border-b border-slate-100 overflow-hidden cursor-pointer group/img">
+              <span class="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-ebenezer-redLight text-ebenezer-red text-xs font-bold">
+                Acústico &amp; Dedilhado
+              </span>
+
+              <span class="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-white/95 border border-slate-200 text-gray-700 group-hover/img:bg-ebenezer-red group-hover/img:text-white group-hover/img:border-ebenezer-red text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>Ver Fotos</span>
+              </span>
+
+              <img src="violao.jpg"
+                   alt="Aluno aprendendo a tocar violão na Escola de Música Ebenezer Music"
+                   class="instrument-visual w-full h-full object-contain bg-white"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+
+              <div class="instrument-visual w-full h-full bg-white items-center justify-center" style="display: none;">
+                <svg class="w-full h-full max-h-60" viewBox="0 0 360 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração de aluno aprendendo violão em fundo branco">
+                  <ellipse cx="180" cy="236" rx="115" ry="10" fill="#F1F5F9" />
+                  <rect x="148" y="164" width="64" height="10" rx="4" fill="#475569" />
+                  <line x1="158" y1="174" x2="152" y2="232" stroke="#475569" stroke-width="5" stroke-linecap="round" />
+                  <line x1="202" y1="174" x2="208" y2="232" stroke="#475569" stroke-width="5" stroke-linecap="round" />
+                  <circle cx="176" cy="54" r="20" fill="#FDBA74" />
+                  <path d="M156 50 C158 32, 194 32, 196 50 C186 44, 166 44, 156 50 Z" fill="#1E293B" />
+                  <path d="M148 82 C154 74, 198 74, 204 82 L208 164 L144 164 Z" fill="#1557C0" />
+                  <path d="M148 164 L132 192 L138 232" stroke="#1E293B" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M204 164 L220 192 L214 232" stroke="#1E293B" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+                  <g transform="rotate(-14 180 132)">
+                    <ellipse cx="132" cy="134" rx="28" ry="24" fill="#D97706" stroke="#92400E" stroke-width="2.5" />
+                    <ellipse cx="164" cy="134" rx="22" ry="19" fill="#D97706" stroke="#92400E" stroke-width="2.5" />
+                    <circle cx="156" cy="134" r="9" fill="#451A03" stroke="#FDE68A" stroke-width="1.5" />
+                    <rect x="122" y="124" width="6" height="20" rx="2" fill="#451A03" />
+                    <rect x="184" y="129" width="84" height="10" rx="2" fill="#78350F" />
+                    <rect x="268" y="126" width="22" height="16" rx="3" fill="#92400E" />
+                    <line x1="128" y1="132" x2="282" y2="132" stroke="#FEF3C7" stroke-width="1.2" />
+                    <line x1="128" y1="136" x2="282" y2="136" stroke="#FEF3C7" stroke-width="1.2" />
+                  </g>
+                  <path d="M150 88 L136 126 L154 134" stroke="#1557C0" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M202 88 L228 112 L246 110" stroke="#1557C0" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-bold text-2xl text-gray-900 mb-2.5">Aulas de Violão</h3>
+                <p class="text-sm sm:text-base text-gray-600 leading-relaxed mb-6">
+                  Do primeiro acorde às batidas, dedilhados, cifras e teoria aplicada para tocar suas músicas favoritas com fluidez e segurança.
+                </p>
+              </div>
+
+              <div class="space-y-2.5">
+                <button type="button"
+                        data-open-album="violao"
+                        class="w-full rounded-2xl bg-ebenezer-redLight hover:bg-ebenezer-red text-ebenezer-red hover:text-white font-display font-bold text-sm py-3 px-5 transition-colors flex items-center justify-center gap-2">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  <span>Álbum de Alunos</span>
+                </button>
+
+                <a href="https://wa.me/5531999218261?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20de%20Viol%C3%A3o%20na%20Escola%20de%20M%C3%BAsica%20Ebenezer%20Music."
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn-saiba-mais w-full rounded-2xl bg-ebenezer-red hover:bg-ebenezer-redDark text-white font-display font-bold text-base py-3.5 px-6 shadow-cta-red">
+                  <span>Saiba Mais</span>
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ================================================================
+               5. CURSO DE VIOLINO
+               ================================================================ -->
+          <article id="curso-violino" class="course-card reveal-section bg-white rounded-3xl border border-slate-200/90 shadow-studio hover:shadow-studio-hover hover:border-ebenezer-blue/40 transition-all duration-300 flex flex-col overflow-hidden">
+            <div data-open-album="violino" role="button" tabindex="0" aria-label="Abrir álbum de fotos dos alunos de Violino" class="relative bg-white aspect-[4/3] w-full flex items-center justify-center p-5 border-b border-slate-100 overflow-hidden cursor-pointer group/img">
+              <span class="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-ebenezer-blueLight text-ebenezer-blue text-xs font-bold">
+                Cordas &amp; Expressividade
+              </span>
+
+              <span class="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-white/95 border border-slate-200 text-gray-700 group-hover/img:bg-ebenezer-blue group-hover/img:text-white group-hover/img:border-ebenezer-blue text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>Ver Fotos</span>
+              </span>
+
+              <img src="violino.jpg"
+                   alt="Aluno praticando violino na Escola de Música Ebenezer Music"
+                   class="instrument-visual w-full h-full object-contain bg-white"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+
+              <div class="instrument-visual w-full h-full bg-white items-center justify-center" style="display: none;">
+                <svg class="w-full h-full max-h-60" viewBox="0 0 360 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração de aluno aprendendo violino em fundo branco">
+                  <ellipse cx="180" cy="236" rx="115" ry="10" fill="#F1F5F9" />
+                  <circle cx="176" cy="56" r="21" fill="#FDBA74" />
+                  <path d="M156 50 C158 32, 194 32, 196 50 C186 44, 166 44, 156 50 Z" fill="#1E293B" />
+                  <path d="M148 84 C154 76, 198 76, 204 84 L210 176 L142 176 Z" fill="#0D3B8E" />
+                  <rect x="154" y="176" width="17" height="56" rx="6" fill="#1E293B" />
+                  <rect x="181" y="176" width="17" height="56" rx="6" fill="#1E293B" />
+                  <g transform="rotate(-12 200 84)">
+                    <ellipse cx="192" cy="84" rx="22" ry="14" fill="#B45309" stroke="#78350F" stroke-width="2" />
+                    <ellipse cx="212" cy="84" rx="17" ry="11" fill="#B45309" stroke="#78350F" stroke-width="2" />
+                    <rect x="228" y="81" width="46" height="6" rx="2" fill="#451A03" />
+                    <circle cx="277" cy="84" r="5" fill="#B45309" />
+                  </g>
+                  <path d="M202 88 L234 94 L250 82" stroke="#0D3B8E" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M150 88 L138 118 L178 104" stroke="#0D3B8E" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+                  <line x1="168" y1="118" x2="226" y2="54" stroke="#78350F" stroke-width="3" stroke-linecap="round" />
+                  <line x1="171" y1="120" x2="229" y2="56" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-bold text-2xl text-gray-900 mb-2.5">Aulas de Violino</h3>
+                <p class="text-sm sm:text-base text-gray-600 leading-relaxed mb-6">
+                  Aprenda postura, técnica de arco, afinação precisa, leitura de partitura e sonoridade expressiva para repertório erudito e popular.
+                </p>
+              </div>
+
+              <div class="space-y-2.5">
+                <button type="button"
+                        data-open-album="violino"
+                        class="w-full rounded-2xl bg-ebenezer-blueLight hover:bg-ebenezer-blue text-ebenezer-blue hover:text-white font-display font-bold text-sm py-3 px-5 transition-colors flex items-center justify-center gap-2">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  <span>Álbum de Alunos</span>
+                </button>
+
+                <a href="https://wa.me/5531999218261?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20de%20Violino%20na%20Escola%20de%20M%C3%BAsica%20Ebenezer%20Music."
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn-saiba-mais w-full rounded-2xl bg-ebenezer-red hover:bg-ebenezer-redDark text-white font-display font-bold text-base py-3.5 px-6 shadow-cta-red">
+                  <span>Saiba Mais</span>
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ================================================================
+               6. CURSO DE TECLADO
+               ================================================================ -->
+          <article id="curso-teclado" class="course-card reveal-section bg-white rounded-3xl border border-slate-200/90 shadow-studio hover:shadow-studio-hover hover:border-ebenezer-red/40 transition-all duration-300 flex flex-col overflow-hidden">
+            <div data-open-album="teclado" role="button" tabindex="0" aria-label="Abrir álbum de fotos dos alunos de Teclado" class="relative bg-white aspect-[4/3] w-full flex items-center justify-center p-5 border-b border-slate-100 overflow-hidden cursor-pointer group/img">
+              <span class="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-ebenezer-redLight text-ebenezer-red text-xs font-bold">
+                Teclas &amp; Acompanhamento
+              </span>
+
+              <span class="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-white/95 border border-slate-200 text-gray-700 group-hover/img:bg-ebenezer-red group-hover/img:text-white group-hover/img:border-ebenezer-red text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>Ver Fotos</span>
+              </span>
+
+              <img src="teclado.jpg"
+                   alt="Aluno praticando teclado musical na Escola de Música Ebenezer Music"
+                   class="instrument-visual w-full h-full object-contain bg-white"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+
+              <div class="instrument-visual w-full h-full bg-white items-center justify-center" style="display: none;">
+                <svg class="w-full h-full max-h-60" viewBox="0 0 360 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração de aluno praticando teclado em fundo branco">
+                  <ellipse cx="180" cy="236" rx="125" ry="10" fill="#F1F5F9" />
+                  <circle cx="180" cy="54" r="20" fill="#FDBA74" />
+                  <path d="M160 50 C162 32, 198 32, 200 50 C190 44, 170 44, 160 50 Z" fill="#1E293B" />
+                  <path d="M150 82 C156 74, 204 74, 210 82 L216 144 L144 144 Z" fill="#DC2626" />
+                  <path d="M152 88 L130 120 L146 134" stroke="#DC2626" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M208 88 L230 120 L214 134" stroke="#DC2626" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+                  <line x1="112" y1="158" x2="248" y2="232" stroke="#334155" stroke-width="5" stroke-linecap="round" />
+                  <line x1="248" y1="158" x2="112" y2="232" stroke="#334155" stroke-width="5" stroke-linecap="round" />
+                  <rect x="86" y="130" width="188" height="32" rx="6" fill="#0F172A" stroke="#0D3B8E" stroke-width="2" />
+                  <rect x="96" y="144" width="168" height="14" rx="2" fill="#FFFFFF" />
+                  <rect x="106" y="144" width="5" height="9" fill="#0F172A" />
+                  <rect x="116" y="144" width="5" height="9" fill="#0F172A" />
+                  <rect x="134" y="144" width="5" height="9" fill="#0F172A" />
+                  <rect x="144" y="144" width="5" height="9" fill="#0F172A" />
+                  <rect x="154" y="144" width="5" height="9" fill="#0F172A" />
+                  <rect x="172" y="144" width="5" height="9" fill="#0F172A" />
+                  <rect x="182" y="144" width="5" height="9" fill="#0F172A" />
+                  <rect x="200" y="144" width="5" height="9" fill="#0F172A" />
+                  <rect x="210" y="144" width="5" height="9" fill="#0F172A" />
+                  <rect x="220" y="144" width="5" height="9" fill="#0F172A" />
+                  <rect x="238" y="144" width="5" height="9" fill="#0F172A" />
+                  <rect x="248" y="144" width="5" height="9" fill="#0F172A" />
+                  <circle cx="144" cy="137" r="3" fill="#FACC15" />
+                  <circle cx="156" cy="137" r="3" fill="#FACC15" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-bold text-2xl text-gray-900 mb-2.5">Aulas de Teclado</h3>
+                <p class="text-sm sm:text-base text-gray-600 leading-relaxed mb-6">
+                  Desenvolva independência das duas mãos, formação de acordes, inversões, leitura de cifras e partitura para tocar e acompanhar com segurança.
+                </p>
+              </div>
+
+              <div class="space-y-2.5">
+                <button type="button"
+                        data-open-album="teclado"
+                        class="w-full rounded-2xl bg-ebenezer-redLight hover:bg-ebenezer-red text-ebenezer-red hover:text-white font-display font-bold text-sm py-3 px-5 transition-colors flex items-center justify-center gap-2">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  <span>Álbum de Alunos</span>
+                </button>
+
+                <a href="https://wa.me/5531999218261?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20de%20Teclado%20na%20Escola%20de%20M%C3%BAsica%20Ebenezer%20Music."
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn-saiba-mais w-full rounded-2xl bg-ebenezer-red hover:bg-ebenezer-redDark text-white font-display font-bold text-base py-3.5 px-6 shadow-cta-red">
+                  <span>Saiba Mais</span>
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         STUDENT TESTIMONIALS SECTION ("DEPOIMENTOS DOS ALUNOS" - CAROUSEL + FIREBASE)
+         ====================================================================== -->
+    <section id="depoimentos" class="bg-white py-16 sm:py-24 border-t border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-12 reveal-section">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ebenezer-redLight text-ebenezer-red text-xs font-bold uppercase tracking-widest mb-3">
+            <span class="w-2 h-2 rounded-full bg-ebenezer-red animate-pulse"></span>
+            <span>Histórias Reais em Tempo Real</span>
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-gray-900 tracking-tight mb-4">
+            Depoimentos dos <span class="text-ebenezer-blue">Alunos</span>
+          </h2>
+          <p class="text-base sm:text-lg text-gray-600">
+            Confira o que os alunos da <strong class="font-semibold text-gray-900">Ebenezer Music</strong> estão dizendo e compartilhe também a sua experiência — seu depoimento aparece na hora no carrossel!
+          </p>
+        </div>
+
+        <!-- ====================================================================
+             HORIZONTAL SLIDING TESTIMONIALS CAROUSEL (3 DESKTOP / 2 TABLET / 1 MOBILE)
+             ==================================================================== -->
+        <div id="depoimentos-carousel-region" class="reveal-section mb-14" aria-roledescription="carrossel" aria-label="Carrossel de Depoimentos dos Alunos">
+
+          <!-- Top Controls Bar: Course Filter Pills + Live Counter + Prev/Next Arrows -->
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
+            <!-- Course Filter Pills (Includes "Baixo") -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Filtrar depoimentos por curso">
+              <button type="button" data-depoimento-filter="Todos" class="depoimento-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap bg-ebenezer-blue text-white transition-colors">
+                Todos
+              </button>
+              <button type="button" data-depoimento-filter="Bateria" class="depoimento-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap bg-slate-100 text-gray-700 hover:bg-slate-200 transition-colors">
+                Bateria
+              </button>
+              <button type="button" data-depoimento-filter="Técnica Vocal" class="depoimento-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap bg-slate-100 text-gray-700 hover:bg-slate-200 transition-colors">
+                Técnica Vocal
+              </button>
+              <button type="button" data-depoimento-filter="Guitarra" class="depoimento-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap bg-slate-100 text-gray-700 hover:bg-slate-200 transition-colors">
+                Guitarra
+              </button>
+              <button type="button" data-depoimento-filter="Violão" class="depoimento-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap bg-slate-100 text-gray-700 hover:bg-slate-200 transition-colors">
+                Violão
+              </button>
+              <button type="button" data-depoimento-filter="Violino" class="depoimento-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap bg-slate-100 text-gray-700 hover:bg-slate-200 transition-colors">
+                Violino
+              </button>
+              <button type="button" data-depoimento-filter="Teclado" class="depoimento-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap bg-slate-100 text-gray-700 hover:bg-slate-200 transition-colors">
+                Teclado
+              </button>
+              <button type="button" data-depoimento-filter="Baixo" class="depoimento-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap bg-slate-100 text-gray-700 hover:bg-slate-200 transition-colors">
+                Baixo
+              </button>
+            </div>
+
+            <!-- Live Status & Prev/Next Arrow Controls -->
+            <div class="flex items-center justify-between lg:justify-end gap-3 shrink-0">
+              <div class="flex items-center gap-2">
+                <span id="depoimentos-sync-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-xs font-bold">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <span>Ao vivo</span>
+                </span>
+                <span id="depoimentos-total-badge" class="px-3 py-1.5 rounded-full bg-ebenezer-blueLight text-ebenezer-blue text-xs font-bold">
+                  7 depoimentos
+                </span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button id="carousel-prev-btn"
+                        type="button"
+                        aria-label="Depoimento anterior"
+                        class="w-11 h-11 rounded-full bg-white border border-slate-200 hover:border-ebenezer-blue hover:bg-ebenezer-blue text-gray-700 hover:text-white shadow-2xs flex items-center justify-center transition-all duration-200">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                  </svg>
+                </button>
+                <button id="carousel-next-btn"
+                        type="button"
+                        aria-label="Próximo depoimento"
+                        class="w-11 h-11 rounded-full bg-white border border-slate-200 hover:border-ebenezer-blue hover:bg-ebenezer-blue text-gray-700 hover:text-white shadow-2xs flex items-center justify-center transition-all duration-200">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Horizontal Viewport & Sliding Track -->
+          <div id="depoimentos-viewport" class="overflow-hidden py-3 -mx-3 px-3">
+            <div id="depoimentos-track" class="-mx-2.5 sm:-mx-3"></div>
+          </div>
+
+          <!-- Empty Filter State -->
+          <div id="depoimentos-empty-filter" class="hidden bg-white rounded-3xl border border-slate-200 p-8 text-center shadow-studio">
+            <p class="font-display font-bold text-lg text-gray-900 mb-1">
+              Ainda não há depoimentos neste filtro
+            </p>
+            <p class="text-sm text-gray-600">
+              Seja o primeiro aluno deste curso a compartilhar sua experiência usando o formulário abaixo!
+            </p>
+          </div>
+
+          <!-- Pagination Dots & Swipe Hint -->
+          <div class="mt-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div id="depoimentos-dots" class="flex items-center justify-center gap-2 flex-wrap" role="tablist" aria-label="Páginas do carrossel de depoimentos"></div>
+            <p class="text-xs text-slate-400">
+              Deslize para o lado ou use as setas para navegar entre os depoimentos
+            </p>
+          </div>
+        </div>
+
+        <!-- ====================================================================
+             INTERACTIVE SUBMISSION FORM ("DEIXE SEU DEPOIMENTO" -> FIRESTORE)
+             ==================================================================== -->
+        <div class="max-w-3xl mx-auto reveal-section">
+          <div class="relative bg-white rounded-3xl border border-slate-200/90 shadow-studio p-6 sm:p-9 overflow-hidden">
+            <!-- Top Brand Accent Stripe -->
+            <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-ebenezer-blue to-ebenezer-red"></div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-ebenezer-blueLight text-ebenezer-blue flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-xl sm:text-2xl text-gray-900">
+                    Deixe seu Depoimento
+                  </h3>
+                  <p class="text-xs sm:text-sm text-gray-600">
+                    Preencha abaixo e seu relato entra automaticamente no carrossel do site!
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Form Validation Error Banner (Replaces alert()) -->
+            <div id="depoimento-error" class="hidden mb-5 p-3.5 rounded-2xl bg-ebenezer-redLight border border-ebenezer-red/25 text-ebenezer-red text-xs sm:text-sm font-medium" role="alert">
+              Por favor, preencha todos os campos corretamente antes de enviar.
+            </div>
+
+            <!-- Success Banner with 1-Click WhatsApp Forwarding -->
+            <div id="depoimento-success" class="hidden mb-6 p-4 sm:p-5 rounded-2xl bg-ebenezer-blueLight/80 border border-ebenezer-blue/25 transition-all" role="status">
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-full bg-ebenezer-blue text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <p id="depoimento-success-title" class="font-display font-bold text-sm sm:text-base text-gray-900">
+                    Depoimento publicado ao vivo com sucesso!
+                  </p>
+                  <p id="depoimento-success-desc" class="text-xs sm:text-sm text-gray-600 mt-0.5 mb-3.5">
+                    Seu depoimento já está visível no carrossel acima para todos os visitantes da escola.
+                  </p>
+                  <a id="depoimento-whatsapp-forward"
+                     href="https://wa.me/5531999218261"
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     class="btn-saiba-mais w-full sm:w-auto rounded-xl bg-ebenezer-red hover:bg-ebenezer-redDark text-white font-display font-bold text-xs sm:text-sm py-2.5 px-5 shadow-cta-red">
+                    <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.93 9.93 0 0 0 4.843 1.258h.004c5.515 0 9.968-4.453 9.968-9.969A9.927 9.927 0 0 0 19.08 4.92 9.914 9.914 0 0 0 12.031 2zm5.822 14.273c-.246.693-1.428 1.326-1.992 1.409-.513.076-1.162.108-1.875-.118-.434-.138-.991-.322-1.703-.63-2.996-1.293-4.953-4.312-5.103-4.512-.15-.2-1.219-1.621-1.219-3.093 0-1.472.771-2.196 1.045-2.496.274-.3.598-.375.797-.375.199 0 .399.002.573.01.184.009.43-.07.673.514.249.599.847 2.07.922 2.22.075.15.125.325.025.524-.1.2-.15.325-.299.5-.15.175-.314.39-.449.524-.15.15-.306.312-.131.612.175.3.776 1.281 1.667 2.075 1.146 1.022 2.112 1.339 2.411 1.489.299.15.474.125.648-.075.175-.2.748-.874.948-1.174.199-.3.399-.25.673-.15.274.1 1.745.823 2.044.973.299.15.499.225.573.35.075.125.075.724-.171 1.417z"/>
+                    </svg>
+                    <span>Compartilhar também no WhatsApp da Escola</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Student Testimonial Submission Form (Includes "Baixo") -->
+            <form id="depoimento-form" class="space-y-4" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                <!-- Nome do Aluno -->
+                <div class="sm:col-span-5">
+                  <label for="aluno-nome" class="block text-sm font-semibold text-gray-800 mb-1.5">
+                    Nome do Aluno <span class="text-ebenezer-red">*</span>
+                  </label>
+                  <input type="text"
+                         id="aluno-nome"
+                         name="nome"
+                         required
+                         maxlength="60"
+                         placeholder="Ex: Lucas Oliveira"
+                         class="w-full rounded-2xl bg-white border border-slate-200 focus:border-ebenezer-blue focus:ring-4 focus:ring-ebenezer-blue/10 px-4 py-3 text-sm text-gray-900 placeholder-slate-400 outline-none transition-all" />
+                </div>
+
+                <!-- Idade -->
+                <div class="sm:col-span-3">
+                  <label for="aluno-idade" class="block text-sm font-semibold text-gray-800 mb-1.5">
+                    Idade <span class="text-ebenezer-red">*</span>
+                  </label>
+                  <input type="number"
+                         id="aluno-idade"
+                         name="idade"
+                         required
+                         min="4"
+                         max="100"
+                         inputmode="numeric"
+                         placeholder="Ex: 19"
+                         class="w-full rounded-2xl bg-white border border-slate-200 focus:border-ebenezer-blue focus:ring-4 focus:ring-ebenezer-blue/10 px-4 py-3 text-sm text-gray-900 placeholder-slate-400 outline-none transition-all" />
+                </div>
+
+                <!-- Curso que fez (7 opções incluindo Baixo) -->
+                <div class="sm:col-span-4">
+                  <label for="aluno-curso" class="block text-sm font-semibold text-gray-800 mb-1.5">
+                    Curso que fez <span class="text-ebenezer-red">*</span>
+                  </label>
+                  <select id="aluno-curso"
+                          name="curso"
+                          required
+                          class="w-full rounded-2xl bg-white border border-slate-200 focus:border-ebenezer-blue focus:ring-4 focus:ring-ebenezer-blue/10 px-4 py-3 text-sm text-gray-900 outline-none transition-all">
+                    <option value="" disabled selected>Selecione...</option>
+                    <option value="Bateria">Bateria</option>
+                    <option value="Técnica Vocal">Técnica Vocal</option>
+                    <option value="Guitarra">Guitarra</option>
+                    <option value="Violão">Violão</option>
+                    <option value="Violino">Violino</option>
+                    <option value="Teclado">Teclado</option>
+                    <option value="Baixo">Baixo</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Depoimento Textarea with Live Counter -->
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="aluno-texto" class="block text-sm font-semibold text-gray-800">
+                    Depoimento <span class="text-ebenezer-red">*</span>
+                  </label>
+                  <span id="depoimento-char-counter" class="text-xs font-semibold text-slate-400">
+                    0 / 320
+                  </span>
+                </div>
+                <textarea id="aluno-texto"
+                          name="depoimento"
+                          required
+                          rows="3"
+                          maxlength="320"
+                          placeholder="Conte o que você mais gostou nas aulas, nos professores e na sua evolução musical..."
+                          class="w-full rounded-2xl bg-white border border-slate-200 focus:border-ebenezer-blue focus:ring-4 focus:ring-ebenezer-blue/10 px-4 py-3 text-sm text-gray-900 placeholder-slate-400 outline-none transition-all resize-none"></textarea>
+              </div>
+
+              <!-- Animated Submit Button -->
+              <div class="pt-1 flex justify-end">
+                <button id="depoimento-submit-btn"
+                        type="submit"
+                        class="btn-saiba-mais w-full sm:w-auto rounded-full bg-ebenezer-blue hover:bg-ebenezer-blueDark text-white font-display font-bold text-base py-3.5 px-8 shadow-cta-blue disabled:opacity-60 disabled:cursor-not-allowed">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                  </svg>
+                  <span id="depoimento-submit-label">Publicar Depoimento</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CALL-TO-ACTION BANNER (PURE STUDIO WHITE WITH BRAND BORDER ACCENTS)
+         ====================================================================== -->
+    <section id="contato" class="bg-white py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal-section">
+        <div class="relative bg-white rounded-[2rem] border-2 border-ebenezer-blue/15 shadow-studio p-8 sm:p-12 lg:p-16 text-center overflow-hidden">
+          <!-- Top Brand Accent Bar -->
+          <div class="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-ebenezer-blue via-ebenezer-red to-ebenezer-blue"></div>
+
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ebenezer-redLight text-ebenezer-red text-xs font-bold uppercase tracking-wider mb-5">
+            Atendimento Direto pelo WhatsApp
+          </span>
+
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-gray-900 tracking-tight max-w-3xl mx-auto mb-5">
+            Pronto para Começar Sua Jornada na <span class="text-ebenezer-blue">Ebenezer</span> <span class="text-ebenezer-red">Music</span>?
+          </h2>
+
+          <p class="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto mb-9">
+            Tire suas dúvidas sobre horários disponíveis, valores e modalidades diretamente com nossa equipe pelo WhatsApp.
+          </p>
+
+          <div class="pulse-ring-wrapper">
+            <a href="https://wa.me/5531999218261?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20da%20Escola%20de%20M%C3%BAsica%20Ebenezer%20Music."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn-saiba-mais rounded-full bg-ebenezer-red hover:bg-ebenezer-redDark text-white font-display font-bold text-base sm:text-lg px-10 py-4 shadow-cta-red">
+              <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.93 9.93 0 0 0 4.843 1.258h.004c5.515 0 9.968-4.453 9.968-9.969A9.927 9.927 0 0 0 19.08 4.92 9.914 9.914 0 0 0 12.031 2zm5.822 14.273c-.246.693-1.428 1.326-1.992 1.409-.513.076-1.162.108-1.875-.118-.434-.138-.991-.322-1.703-.63-2.996-1.293-4.953-4.312-5.103-4.512-.15-.2-1.219-1.621-1.219-3.093 0-1.472.771-2.196 1.045-2.496.274-.3.598-.375.797-.375.199 0 .399.002.573.01.184.009.43-.07.673.514.249.599.847 2.07.922 2.22.075.15.125.325.025.524-.1.2-.15.325-.299.5-.15.175-.314.39-.449.524-.15.15-.306.312-.131.612.175.3.776 1.281 1.667 2.075 1.146 1.022 2.112 1.339 2.411 1.489.299.15.474.125.648-.075.175-.2.748-.874.948-1.174.199-.3.399-.25.673-.15.274.1 1.745.823 2.044.973.299.15.499.225.573.35.075.125.075.724-.171 1.417z"/>
+              </svg>
+              <span>Saiba Mais</span>
+            </a>
+          </div>
+
+          <p class="mt-4 text-sm font-medium text-gray-500">
+            WhatsApp: <span class="text-gray-800 font-semibold">(31) 99921-8261</span>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       CLEAN PURE-WHITE STUDIO FOOTER
+       ======================================================================== -->
+  <footer class="bg-white border-t border-slate-100 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+
+        <!-- Revitalized Footer Logo (Strictly without Assembleia de Deus) -->
+        <div class="flex flex-col items-center md:items-start">
+          <svg class="h-11 w-auto mb-3" viewBox="0 0 430 132" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="footerLogoTitle">
+            <title id="footerLogoTitle">Escola de Música Ebenezer Music</title>
+            <path d="M 82 23.5 A 45 45 0 1 0 107.5 46.5"
+                  stroke="#0D3B8E"
+                  stroke-width="14.5"
+                  stroke-linecap="round" />
+            <ellipse cx="62" cy="76" rx="18.5" ry="14" transform="rotate(-22 62 76)" fill="#DC2626" />
+            <path d="M 76.5 72 L 86 11 C 94 21, 108 31, 105 51 C 103 60, 97 65, 93 66 C 96 56, 96 42, 87 34 L 79.5 76 Z"
+                  fill="#DC2626" />
+            <text x="130" y="37"
+                  fill="#0D3B8E"
+                  font-family="'Oswald', 'Plus Jakarta Sans', sans-serif"
+                  font-weight="700"
+                  font-size="21.5"
+                  letter-spacing="1.6">ESCOLA DE MÚSICA</text>
+            <text x="128" y="96"
+                  fill="#DC2626"
+                  font-family="'Oswald', 'Plus Jakarta Sans', sans-serif"
+                  font-weight="700"
+                  font-size="64"
+                  letter-spacing="1.2">EBENEZER</text>
+            <text x="276" y="114"
+                  stroke="#FFFFFF"
+                  stroke-width="6"
+                  stroke-linejoin="round"
+                  font-family="'Pacifico', cursive"
+                  font-size="34"
+                  transform="rotate(-4 325 104)">Music</text>
+            <text x="276" y="114"
+                  fill="#1557C0"
+                  font-family="'Pacifico', cursive"
+                  font-size="34"
+                  transform="rotate(-4 325 104)">Music</text>
+          </svg>
+          <p class="text-sm text-gray-500 text-center md:text-left">
+            Formação musical com excelência, dedicação e prática.
+          </p>
+        </div>
+
+        <!-- Footer Navigation & Courses Summary -->
+        <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium text-gray-600">
+          <a href="#curso-bateria" class="hover:text-ebenezer-blue transition-colors">Bateria</a>
+          <a href="#curso-vocal" class="hover:text-ebenezer-blue transition-colors">Técnica Vocal</a>
+          <a href="#curso-guitarra" class="hover:text-ebenezer-blue transition-colors">Guitarra</a>
+          <a href="#curso-violao" class="hover:text-ebenezer-blue transition-colors">Violão</a>
+          <a href="#curso-violino" class="hover:text-ebenezer-blue transition-colors">Violino</a>
+          <a href="#curso-teclado" class="hover:text-ebenezer-blue transition-colors">Teclado</a>
+          <a href="#depoimentos" class="hover:text-ebenezer-red transition-colors">Depoimentos</a>
+        </div>
+
+        <!-- Direct WhatsApp Link -->
+        <div class="text-center md:text-right">
+          <a href="https://wa.me/5531999218261?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20da%20Escola%20de%20M%C3%BAsica%20Ebenezer%20Music."
+             target="_blank"
+             rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 text-sm font-bold text-ebenezer-blue hover:text-ebenezer-red transition-colors">
+            <span>WhatsApp: (31) 99921-8261</span>
+          </a>
+          <p class="text-xs text-slate-400 mt-1">
+            &copy; <span id="current-year"></span> Escola de Música Ebenezer Music. Todos os direitos reservados.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       FLOATING ANIMATED WHATSAPP "SAIBA MAIS" BUTTON (BOTTOM-RIGHT)
+       ======================================================================== -->
+  <div class="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40">
+    <div class="pulse-ring-wrapper">
+      <a href="https://wa.me/5531999218261?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20da%20Escola%20de%20M%C3%BAsica%20Ebenezer%20Music."
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Saiba Mais pelo WhatsApp"
+         class="btn-saiba-mais rounded-full bg-ebenezer-red hover:bg-ebenezer-redDark text-white font-display font-bold text-sm sm:text-base px-5 py-3.5 sm:px-6 sm:py-4 shadow-cta-red border-2 border-white">
+        <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.93 9.93 0 0 0 4.843 1.258h.004c5.515 0 9.968-4.453 9.968-9.969A9.927 9.927 0 0 0 19.08 4.92 9.914 9.914 0 0 0 12.031 2zm5.822 14.273c-.246.693-1.428 1.326-1.992 1.409-.513.076-1.162.108-1.875-.118-.434-.138-.991-.322-1.703-.63-2.996-1.293-4.953-4.312-5.103-4.512-.15-.2-1.219-1.621-1.219-3.093 0-1.472.771-2.196 1.045-2.496.274-.3.598-.375.797-.375.199 0 .399.002.573.01.184.009.43-.07.673.514.249.599.847 2.07.922 2.22.075.15.125.325.025.524-.1.2-.15.325-.299.5-.15.175-.314.39-.449.524-.15.15-.306.312-.131.612.175.3.776 1.281 1.667 2.075 1.146 1.022 2.112 1.339 2.411 1.489.299.15.474.125.648-.075.175-.2.748-.874.948-1.174.199-.3.399-.25.673-.15.274.1 1.745.823 2.044.973.299.15.499.225.573.35.075.125.075.724-.171 1.417z"/>
+        </svg>
+        <span>Saiba Mais</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       STUDENT PHOTO ALBUM MODAL ("ÁLBUM DE ALUNOS" - PURE WHITE STUDIO)
+       ======================================================================== -->
+  <div id="album-modal"
+       class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5 lg:p-8"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="album-modal-title">
+    <div class="relative w-full max-w-6xl max-h-[94vh] bg-white rounded-3xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
+
+      <!-- Modal Top Header (Clean without "(12 fotos)" count) -->
+      <div class="px-5 sm:px-8 py-4 sm:py-5 bg-white border-b border-slate-100 flex items-center justify-between gap-4 shrink-0">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span id="album-modal-badge" class="px-3 py-0.5 rounded-full bg-ebenezer-redLight text-ebenezer-red text-xs font-bold uppercase tracking-wider">
+              Galeria Oficial
+            </span>
+          </div>
+          <h2 id="album-modal-title" class="font-display font-extrabold text-xl sm:text-2xl lg:text-3xl text-gray-900 truncate mt-1">
+            Álbum de Alunos • Violão
+          </h2>
+        </div>
+
+        <button id="album-modal-close"
+                type="button"
+                aria-label="Fechar Álbum de Alunos"
+                class="p-2.5 sm:p-3 rounded-2xl bg-slate-100 hover:bg-ebenezer-red text-gray-700 hover:text-white transition-colors shrink-0">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Instrument Quick-Switch Tabs inside Modal -->
+      <div class="px-5 sm:px-8 py-3 bg-white border-b border-slate-100 flex items-center gap-2 overflow-x-auto shrink-0" role="tablist" aria-label="Selecionar álbum por instrumento">
+        <button type="button" data-album-tab="violao" class="album-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-colors">Violão</button>
+        <button type="button" data-album-tab="bateria" class="album-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-colors">Bateria</button>
+        <button type="button" data-album-tab="vocal" class="album-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-colors">Técnica Vocal</button>
+        <button type="button" data-album-tab="guitarra" class="album-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-colors">Guitarra</button>
+        <button type="button" data-album-tab="violino" class="album-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-colors">Violino</button>
+        <button type="button" data-album-tab="teclado" class="album-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-colors">Teclado</button>
+      </div>
+
+      <!-- Scrollable Gallery Grid Container (Pure White Studio Canvas) -->
+      <div class="album-scroll flex-1 overflow-y-auto bg-white p-4 sm:p-7 lg:p-8">
+        <!-- Responsive Grid: 2 cols mobile, 4 cols tablet/desktop (dense flow packs portrait 1-col & landscape 2-col cleanly) -->
+        <div id="album-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-5 grid-flow-row-dense"></div>
+
+        <!-- Clean Empty State Notice for Instruments Pending Upload -->
+        <div id="album-empty-state" class="hidden max-w-lg mx-auto my-8 sm:my-12 bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 text-center shadow-studio">
+          <div class="w-16 h-16 rounded-2xl bg-ebenezer-blueLight text-ebenezer-blue flex items-center justify-center mx-auto mb-5">
+            <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 id="album-empty-title" class="font-display font-bold text-xl sm:text-2xl text-gray-900 mb-2">
+            Novas fotos das aulas de Violão em breve!
+          </h3>
+          <p id="album-empty-desc" class="text-sm sm:text-base text-gray-600 mb-6">
+            Estamos preparando os registros das aulas desta modalidade. Quer agendar sua aula experimental? Fale conosco agora!
+          </p>
+          <a id="album-empty-cta"
+             href="https://wa.me/5531999218261"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="btn-saiba-mais rounded-full bg-ebenezer-red hover:bg-ebenezer-redDark text-white font-display font-bold text-sm sm:text-base px-8 py-3.5 shadow-cta-red">
+            <span>Saiba Mais</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Modal Footer with Prominent Animated "Saiba Mais" WhatsApp CTA -->
+      <div class="px-5 sm:px-8 py-4 bg-white border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
+        <p class="text-xs sm:text-sm text-gray-600 text-center sm:text-left">
+          Toque em qualquer foto para ampliar em tela cheia ou agende sua aula pelo WhatsApp.
+        </p>
+        <div class="pulse-ring-wrapper w-full sm:w-auto justify-center">
+          <a id="album-footer-cta"
+             href="https://wa.me/5531999218261?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20de%20Viol%C3%A3o%20na%20Escola%20de%20M%C3%BAsica%20Ebenezer%20Music."
+             target="_blank"
+             rel="noopener noreferrer"
+             class="btn-saiba-mais w-full sm:w-auto rounded-full bg-ebenezer-red hover:bg-ebenezer-redDark text-white font-display font-bold text-sm px-7 py-3 shadow-cta-red">
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.93 9.93 0 0 0 4.843 1.258h.004c5.515 0 9.968-4.453 9.968-9.969A9.927 9.927 0 0 0 19.08 4.92 9.914 9.914 0 0 0 12.031 2zm5.822 14.273c-.246.693-1.428 1.326-1.992 1.409-.513.076-1.162.108-1.875-.118-.434-.138-.991-.322-1.703-.63-2.996-1.293-4.953-4.312-5.103-4.512-.15-.2-1.219-1.621-1.219-3.093 0-1.472.771-2.196 1.045-2.496.274-.3.598-.375.797-.375.199 0 .399.002.573.01.184.009.43-.07.673.514.249.599.847 2.07.922 2.22.075.15.125.325.025.524-.1.2-.15.325-.299.5-.15.175-.314.39-.449.524-.15.15-.306.312-.131.612.175.3.776 1.281 1.667 2.075 1.146 1.022 2.112 1.339 2.411 1.489.299.15.474.125.648-.075.175-.2.748-.874.948-1.174.199-.3.399-.25.673-.15.274.1 1.745.823 2.044.973.299.15.499.225.573.35.075.125.075.724-.171 1.417z"/>
+            </svg>
+            <span>Saiba Mais</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FULLSCREEN LIGHTBOX VIEWER (NEXT/PREV, SWIPE, KEYBOARD & COUNTER)
+       ======================================================================== -->
+  <div id="lightbox-modal"
+       class="hidden fixed inset-0 z-[60] bg-slate-950/95 backdrop-blur-md flex flex-col justify-between select-none"
+       role="dialog"
+       aria-modal="true"
+       aria-label="Visualizador de foto em tela cheia">
+
+    <!-- Lightbox Top Bar -->
+    <div class="flex items-center justify-between px-4 sm:px-8 py-4 text-white z-10">
+      <div class="flex items-center gap-3">
+        <span id="lightbox-counter" class="px-3.5 py-1.5 rounded-full bg-white/15 text-xs sm:text-sm font-bold tracking-wide">
+          1 / 12
+        </span>
+        <span id="lightbox-caption" class="text-xs sm:text-sm text-slate-300 font-medium truncate max-w-[180px] sm:max-w-md">
+          violao1.jpeg • Retrato
+        </span>
+      </div>
+
+      <button id="lightbox-close"
+              type="button"
+              aria-label="Fechar visualização ampliada"
+              class="p-2.5 sm:p-3 rounded-full bg-white/15 hover:bg-ebenezer-red text-white transition-colors">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Lightbox Center Image Stage + Navigation Arrows -->
+    <div id="lightbox-stage" class="relative flex-1 flex items-center justify-center px-3 sm:px-16 py-2 overflow-hidden">
+      <!-- Previous Button -->
+      <button id="lightbox-prev"
+              type="button"
+              aria-label="Foto anterior"
+              class="absolute left-2 sm:left-6 z-20 p-3 sm:p-4 rounded-full bg-white/15 hover:bg-ebenezer-blue text-white backdrop-blur-sm transition-colors">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <!-- Active Image / Studio Preview Fallback -->
+      <div class="max-w-full max-h-full flex items-center justify-center">
+        <img id="lightbox-img"
+             src=""
+             alt="Foto ampliada de aluno"
+             class="max-w-[92vw] max-h-[76vh] w-auto h-auto object-contain rounded-2xl bg-white shadow-2xl" />
+
+        <div id="lightbox-fallback"
+             class="hidden w-[84vw] max-w-md aspect-[3/4] bg-white rounded-3xl p-8 flex flex-col items-center justify-center text-center shadow-2xl">
+          <div class="w-16 h-16 rounded-2xl bg-ebenezer-blueLight text-ebenezer-blue flex items-center justify-center mb-4">
+            <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <p id="lightbox-fallback-name" class="font-display font-bold text-lg text-gray-900 mb-1">fotos/violao/violao1.jpeg</p>
+          <p id="lightbox-fallback-meta" class="text-xs font-semibold uppercase tracking-wider text-ebenezer-red mb-3">Formato Retrato (3:4)</p>
+          <p class="text-xs text-gray-500">Arquivo vinculado diretamente à pasta do repositório GitHub.</p>
+        </div>
+      </div>
+
+      <!-- Next Button -->
+      <button id="lightbox-next"
+              type="button"
+              aria-label="Próxima foto"
+              class="absolute right-2 sm:right-6 z-20 p-3 sm:p-4 rounded-full bg-white/15 hover:bg-ebenezer-blue text-white backdrop-blur-sm transition-colors">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Lightbox Bottom Hint & Animated Saiba Mais CTA -->
+    <div class="py-3 px-4 flex flex-col sm:flex-row items-center justify-center gap-3 text-center text-xs text-slate-400">
+      <span>Use as setas do teclado ou deslize para o lado para navegar entre as fotos</span>
+      <a id="lightbox-whatsapp-cta"
+         href="https://wa.me/5531999218261?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20da%20Escola%20de%20M%C3%BAsica%20Ebenezer%20Music."
+         target="_blank"
+         rel="noopener noreferrer"
+         class="btn-saiba-mais rounded-full bg-ebenezer-red hover:bg-ebenezer-redDark text-white font-display font-bold text-xs px-5 py-2 shadow-cta-red">
+        <span>Saiba Mais</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       INTERACTIVE MODULE JAVASCRIPT (FIREBASE FIRESTORE + CAROUSEL + ALBUMS)
+       ======================================================================== -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      query,
+      orderBy,
+      onSnapshot,
+      serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
+
+    // Firebase Configuration for Escola de Música Ebenezer Music
+    const firebaseConfig = {
+      apiKey: "AIzaSyD9Go05tznhScIyiLVy0hh7c3AVjF6pHRA",
+      authDomain: "escola-de-musica-ebenezer.firebaseapp.com",
+      projectId: "escola-de-musica-ebenezer",
+      storageBucket: "escola-de-musica-ebenezer.firebasestorage.app",
+      messagingSenderId: "1006503473697",
+      appId: "1:1006503473697:web:a74b1a2fa57567d1d02960"
+    };
+
+    let db = null;
+    try {
+      const firebaseApp = initializeApp(firebaseConfig);
+      db = getFirestore(firebaseApp);
+    } catch (fbInitErr) {
+      console.warn('Aviso ao inicializar Firebase:', fbInitErr);
+    }
+
+    /**
+     * DEPOIMENTOS_INICIAIS:
+     * Starter testimonials across all 7 courses (including Baixo) displayed alongside
+     * real-time Firestore entries so the horizontal carousel is always complete.
+     */
+    const DEPOIMENTOS_STORAGE_KEY = 'ebenezer_music_depoimentos_fallback_v3';
+    const DEPOIMENTOS_INICIAIS = [
+      {
+        id: 'starter-1',
+        nome: 'Gabriel Henrique',
+        idade: 17,
+        curso: 'Violão',
+        depoimento: 'Comecei do zero sem saber montar um acorde e hoje já consigo tocar várias músicas com pestana e dedilhado. Os professores têm muita paciência e didática!',
+        source: 'starter'
+      },
+      {
+        id: 'starter-2',
+        nome: 'Mariana Souza',
+        idade: 24,
+        curso: 'Técnica Vocal',
+        depoimento: 'As aulas de Técnica Vocal transformaram minha respiração e segurança para cantar. Aprendi a projetar a voz sem forçar a garganta e ganhei muito mais afinação.',
+        source: 'starter'
+      },
+      {
+        id: 'starter-3',
+        nome: 'Pedro Augusto',
+        idade: 14,
+        curso: 'Bateria',
+        depoimento: 'Melhor escola de música! Desde a primeira aula já fui direto para a bateria praticar ritmos e coordenação. Cada semana evoluo mais nos grooves e viradas.',
+        source: 'starter'
+      },
+      {
+        id: 'starter-4',
+        nome: 'Camila Andrade',
+        idade: 22,
+        curso: 'Teclado',
+        depoimento: 'Sempre sonhei em tocar teclado na igreja e em casa. Em poucos meses aprendi a juntar as duas mãos, montar acordes invertidos e acompanhar músicas com segurança!',
+        source: 'starter'
+      },
+      {
+        id: 'starter-5',
+        nome: 'Rafael Martins',
+        idade: 28,
+        curso: 'Guitarra',
+        depoimento: 'As aulas de guitarra destravaram minha improvisação e conhecimento de escalas no braço todo. Metodologia prática que já aplico nas apresentações!',
+        source: 'starter'
+      },
+      {
+        id: 'starter-6',
+        nome: 'Beatriz Almeida',
+        idade: 16,
+        curso: 'Violino',
+        depoimento: 'Aprender violino parecia muito difícil antes de entrar na Ebenezer Music. Com o passo a passo da postura e do arco, já estou tocando minhas primeiras melodias limpas.',
+        source: 'starter'
+      },
+      {
+        id: 'starter-7',
+        nome: 'Daniel Ferreira',
+        idade: 25,
+        curso: 'Baixo',
+        depoimento: 'Nas aulas de Baixo aprendi a construir linhas com groove, firmeza no tempo junto com a bateria e domínio das escalas pelo braço. Evolução rápida desde o primeiro mês!',
+        source: 'starter'
+      }
+    ];
+
+    /**
+     * ALBUMS_CONFIG:
+     * Central configuration for all 6 instruments using organized subfolders inside 'fotos/'.
+     */
+    const ALBUMS_CONFIG = {
+      violao: {
+        title: 'Violão',
+        folder: 'fotos/violao',
+        prefix: 'violao',
+        accent: 'red',
+        showOfflinePlaceholder: false,
+        whatsappUrl: 'https://wa.me/5531999218261?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20de%20Viol%C3%A3o%20na%20Escola%20de%20M%C3%BAsica%20Ebenezer%20Music.',
+        photos: [
+          { src: 'fotos/violao/violao1.jpeg', label: 'violao1.jpeg', orientation: 'retrato', caption: 'Aluno praticando Violão • Registro 01' },
+          { src: 'fotos/violao/violao2.jpeg', label: 'violao2.jpeg', orientation: 'retrato', caption: 'Aluno praticando Violão • Registro 02' },
+          { src: 'fotos/violao/violao3.jpeg', label: 'violao3.jpeg', orientation: 'retrato', caption: 'Aluno praticando Violão • Registro 03' },
+          { src: 'fotos/violao/violao4.jpeg', label: 'violao4.jpeg', orientation: 'retrato', caption: 'Aluno praticando Violão • Registro 04' },
+          { src: 'fotos/violao/violao5.jpeg', label: 'violao5.jpeg', orientation: 'retrato', caption: 'Aluno praticando Violão • Registro 05' },
+          { src: 'fotos/violao/violao6.jpeg', label: 'violao6.jpeg', orientation: 'paisagem', caption: 'Aula prática de Violão • Registro 06' },
+          { src: 'fotos/violao/violao7.jpeg', label: 'violao7.jpeg', orientation: 'paisagem', caption: 'Aula prática de Violão • Registro 07' },
+          { src: 'fotos/violao/violao8.jpeg', label: 'violao8.jpeg', orientation: 'paisagem', caption: 'Aula prática de Violão • Registro 08' },
+          { src: 'fotos/violao/violao9.jpeg', label: 'violao9.jpeg', orientation: 'paisagem', caption: 'Aula prática de Violão • Registro 09' },
+          { src: 'fotos/violao/violao10.jpeg', label: 'violao10.jpeg', orientation: 'retrato', caption: 'Aluno praticando Violão • Registro 10' },
+          { src: 'fotos/violao/violao11.jpeg', label: 'violao11.jpeg', orientation: 'retrato', caption: 'Aluno praticando Violão • Registro 11' },
+          { src: 'fotos/violao/violao12.jpeg', label: 'violao12.jpeg', orientation: 'retrato', caption: 'Aluno praticando Violão • Registro 12' }
+        ]
+      },
+      bateria: {
+        title: 'Bateria',
+        folder: 'fotos/bateria',
+        prefix: 'bateria',
+        accent: 'blue',
+        showOfflinePlaceholder: false,
+        whatsappUrl: 'https://wa.me/5531999218261?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20de%20Bateria%20na%20Escola%20de%20M%C3%BAsica%20Ebenezer%20Music.',
+        photos: Array.from({ length: 12 }, (_, i) => ({
+          src: `fotos/bateria/bateria${i + 1}.jpeg`,
+          label: `bateria${i + 1}.jpeg`,
+          orientation: 'auto',
+          caption: `Aluno praticando Bateria • Registro ${String(i + 1).padStart(2, '0')}`
+        }))
+      },
+      vocal: {
+        title: 'Técnica Vocal',
+        folder: 'fotos/vocal',
+        prefix: 'vocal',
+        accent: 'red',
+        showOfflinePlaceholder: false,
+        whatsappUrl: 'https://wa.me/5531999218261?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20de%20T%C3%A9cnica%20Vocal%20na%20Escola%20de%20M%C3%BAsica%20Ebenezer%20Music.',
+        photos: Array.from({ length: 12 }, (_, i) => ({
+          src: `fotos/vocal/vocal${i + 1}.jpeg`,
+          label: `vocal${i + 1}.jpeg`,
+          orientation: 'auto',
+          caption: `Aluno praticando Técnica Vocal • Registro ${String(i + 1).padStart(2, '0')}`
+        }))
+      },
+      guitarra: {
+        title: 'Guitarra',
+        folder: 'fotos/guitarra',
+        prefix: 'guitarra',
+        accent: 'blue',
+        showOfflinePlaceholder: false,
+        whatsappUrl: 'https://wa.me/5531999218261?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20de%20Guitarra%20na%20Escola%20de%20M%C3%BAsica%20Ebenezer%20Music.',
+        photos: Array.from({ length: 12 }, (_, i) => ({
+          src: `fotos/guitarra/guitarra${i + 1}.jpeg`,
+          label: `guitarra${i + 1}.jpeg`,
+          orientation: 'auto',
+          caption: `Aluno praticando Guitarra • Registro ${String(i + 1).padStart(2, '0')}`
+        }))
+      },
+      violino: {
+        title: 'Violino',
+        folder: 'fotos/violino',
+        prefix: 'violino',
+        accent: 'blue',
+        showOfflinePlaceholder: false,
+        whatsappUrl: 'https://wa.me/5531999218261?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20de%20Violino%20na%20Escola%20de%20M%C3%BAsica%20Ebenezer%20Music.',
+        photos: Array.from({ length: 12 }, (_, i) => ({
+          src: `fotos/violino/violino${i + 1}.jpeg`,
+          label: `violino${i + 1}.jpeg`,
+          orientation: 'auto',
+          caption: `Aluno praticando Violino • Registro ${String(i + 1).padStart(2, '0')}`
+        }))
+      },
+      teclado: {
+        title: 'Teclado',
+        folder: 'fotos/teclado',
+        prefix: 'teclado',
+        accent: 'red',
+        showOfflinePlaceholder: false,
+        whatsappUrl: 'https://wa.me/5531999218261?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20de%20Teclado%20na%20Escola%20de%20M%C3%BAsica%20Ebenezer%20Music.',
+        photos: Array.from({ length: 12 }, (_, i) => ({
+          src: `fotos/teclado/teclado${i + 1}.jpeg`,
+          label: `teclado${i + 1}.jpeg`,
+          orientation: 'auto',
+          caption: `Aluno praticando Teclado • Registro ${String(i + 1).padStart(2, '0')}`
+        }))
+      }
+    };
+
+    function initApp() {
+      try {
+        // 1. Set current year in footer
+        const yearEl = document.getElementById('current-year');
+        if (yearEl) {
+          yearEl.textContent = new Date().getFullYear();
+        }
+
+        // 2. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('icon-open');
+        const iconClose = document.getElementById('icon-close');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        if (mobileMenuBtn && mobileMenu) {
+          mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            iconOpen.classList.toggle('hidden', isHidden);
+            iconClose.classList.toggle('hidden', !isHidden);
+            mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+          });
+
+          mobileNavLinks.forEach((link) => {
+            link.addEventListener('click', () => {
+              mobileMenu.classList.add('hidden');
+              iconOpen.classList.remove('hidden');
+              iconClose.classList.add('hidden');
+              mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+
+        // 3. Subtle Sticky Header Shadow on Scroll
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+          if (!header) return;
+          if (window.scrollY > 16) {
+            header.classList.add('shadow-sm');
+          } else {
+            header.classList.remove('shadow-sm');
+          }
+        }, { passive: true });
+
+        // 4. Intersection Observer for Smooth Card & Section Reveal
+        const revealElements = document.querySelectorAll('.reveal-section');
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -30px 0px'
+          });
+
+          revealElements.forEach((el) => observer.observe(el));
+        } else {
+          revealElements.forEach((el) => el.classList.add('is-visible'));
+        }
+
+        // ====================================================================
+        // 5. STUDENT PHOTO ALBUM MODAL & LIGHTBOX SYSTEM
+        // ====================================================================
+        const albumModal = document.getElementById('album-modal');
+        const albumModalClose = document.getElementById('album-modal-close');
+        const albumModalTitle = document.getElementById('album-modal-title');
+        const albumGrid = document.getElementById('album-grid');
+        const albumEmptyState = document.getElementById('album-empty-state');
+        const albumEmptyTitle = document.getElementById('album-empty-title');
+        const albumEmptyCta = document.getElementById('album-empty-cta');
+        const albumFooterCta = document.getElementById('album-footer-cta');
+        const albumTabButtons = document.querySelectorAll('.album-tab-btn');
+
+        const lightboxModal = document.getElementById('lightbox-modal');
+        const lightboxClose = document.getElementById('lightbox-close');
+        const lightboxPrev = document.getElementById('lightbox-prev');
+        const lightboxNext = document.getElementById('lightbox-next');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxFallback = document.getElementById('lightbox-fallback');
+        const lightboxFallbackName = document.getElementById('lightbox-fallback-name');
+        const lightboxFallbackMeta = document.getElementById('lightbox-fallback-meta');
+        const lightboxCounter = document.getElementById('lightbox-counter');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const lightboxStage = document.getElementById('lightbox-stage');
+        const lightboxWhatsappCta = document.getElementById('lightbox-whatsapp-cta');
+
+        let currentAlbumKey = 'violao';
+        let visibleAlbumItems = [];
+        let currentLightboxIndex = 0;
+
+        /**
+         * Helper to apply portrait (3/4, 1 col) or landscape (4/3, 2 cols on sm+) layout classes
+         */
+        function applyOrientationClasses(cardEl, orientation) {
+          if (orientation === 'paisagem') {
+            cardEl.classList.remove('aspect-[3/4]', 'col-span-1');
+            cardEl.classList.add('aspect-[4/3]', 'col-span-2');
+          } else {
+            cardEl.classList.remove('aspect-[4/3]', 'col-span-2');
+            cardEl.classList.add('aspect-[3/4]', 'col-span-1');
+          }
+        }
+
+        /**
+         * Refreshes the list of currently active/visible items in the open album for Lightbox navigation
+         */
+        function syncVisibleAlbumItems() {
+          const activeCards = Array.from(albumGrid.querySelectorAll('.album-photo-card:not(.hidden)'));
+          visibleAlbumItems = activeCards.map((card) => ({
+            src: card.dataset.src,
+            label: card.dataset.label || card.dataset.src,
+            orientation: card.dataset.orientation || 'retrato',
+            caption: card.dataset.caption || card.dataset.src,
+            isOfflinePlaceholder: card.dataset.offline === 'true'
+          }));
+
+          const album = ALBUMS_CONFIG[currentAlbumKey];
+          if (visibleAlbumItems.length === 0 && !album.showOfflinePlaceholder) {
+            albumGrid.classList.add('hidden');
+            albumEmptyState.classList.remove('hidden');
+            albumEmptyTitle.textContent = `Novas fotos das aulas de ${album.title} em breve!`;
+            albumEmptyCta.href = album.whatsappUrl;
+          } else {
+            albumGrid.classList.remove('hidden');
+            albumEmptyState.classList.add('hidden');
+          }
+        }
+
+        /**
+         * Opens and renders a specific instrument's album
+         */
+        function openAlbum(albumKey) {
+          const album = ALBUMS_CONFIG[albumKey];
+          if (!album) return;
+
+          currentAlbumKey = albumKey;
+          albumModalTitle.textContent = `Álbum de Alunos • ${album.title}`;
+          albumFooterCta.href = album.whatsappUrl;
+          if (lightboxWhatsappCta) {
+            lightboxWhatsappCta.href = album.whatsappUrl;
+          }
+
+          // Update active tab pill styling
+          albumTabButtons.forEach((btn) => {
+            const isSelected = btn.dataset.albumTab === albumKey;
+            btn.classList.toggle('bg-ebenezer-blue', isSelected);
+            btn.classList.toggle('text-white', isSelected);
+            btn.classList.toggle('bg-slate-100', !isSelected);
+            btn.classList.toggle('text-gray-700', !isSelected);
+            btn.classList.toggle('hover:bg-slate-200', !isSelected);
+          });
+
+          // Clear and populate grid
+          albumGrid.innerHTML = '';
+          albumEmptyState.classList.add('hidden');
+          albumGrid.classList.remove('hidden');
+
+          album.photos.forEach((photo) => {
+            const initialOrientation = photo.orientation === 'paisagem' ? 'paisagem' : 'retrato';
+            const orientationLabel = initialOrientation === 'paisagem' ? 'Paisagem' : 'Retrato';
+            const fileLabel = photo.label || photo.src;
+
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'album-photo-card group relative bg-white rounded-2xl border border-slate-200 shadow-studio hover:shadow-studio-hover hover:border-ebenezer-blue/40 overflow-hidden text-left focus:outline-none focus:ring-2 focus:ring-ebenezer-blue';
+            card.dataset.src = photo.src;
+            card.dataset.label = fileLabel;
+            card.dataset.orientation = initialOrientation;
+            card.dataset.caption = photo.caption;
+            card.dataset.offline = 'false';
+
+            applyOrientationClasses(card, initialOrientation);
+
+            // Actual Image Element
+            const img = document.createElement('img');
+            img.src = photo.src;
+            img.alt = photo.caption;
+            img.loading = 'lazy';
+            img.className = 'w-full h-full object-cover bg-white';
+
+            // Auto-detect orientation if configured as 'auto'
+            img.onload = function () {
+              if (photo.orientation === 'auto') {
+                const detected = img.naturalHeight > img.naturalWidth ? 'retrato' : 'paisagem';
+                card.dataset.orientation = detected;
+                applyOrientationClasses(card, detected);
+                const badgeEl = card.querySelector('.orientation-badge');
+                if (badgeEl) {
+                  badgeEl.textContent = detected === 'paisagem' ? 'Paisagem' : 'Retrato';
+                }
+              }
+              syncVisibleAlbumItems();
+            };
+
+            // Handle missing image files cleanly so there are never broken image icons
+            img.onerror = function () {
+              if (album.showOfflinePlaceholder) {
+                img.classList.add('hidden');
+                card.dataset.offline = 'true';
+                const placeholder = card.querySelector('.offline-studio-placeholder');
+                if (placeholder) {
+                  placeholder.classList.remove('hidden');
+                }
+              } else {
+                card.classList.add('hidden');
+              }
+              syncVisibleAlbumItems();
+            };
+
+            // Offline Studio Preview Card
+            const offlinePlaceholder = document.createElement('div');
+            offlinePlaceholder.className = 'offline-studio-placeholder hidden w-full h-full bg-white p-4 flex flex-col items-center justify-center text-center';
+            offlinePlaceholder.innerHTML = `
+              <div class="w-11 h-11 rounded-2xl ${initialOrientation === 'paisagem' ? 'bg-ebenezer-blueLight text-ebenezer-blue' : 'bg-ebenezer-redLight text-ebenezer-red'} flex items-center justify-center mb-2.5">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <span class="font-display font-bold text-xs sm:text-sm text-gray-900 break-all">${fileLabel}</span>
+              <span class="orientation-badge mt-1 inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold ${initialOrientation === 'paisagem' ? 'bg-ebenezer-blueLight text-ebenezer-blue' : 'bg-ebenezer-redLight text-ebenezer-red'}">
+                ${orientationLabel}
+              </span>
+            `;
+
+            // Subtle Hover Zoom Overlay Pill
+            const hoverOverlay = document.createElement('div');
+            hoverOverlay.className = 'absolute inset-x-0 bottom-0 p-2.5 sm:p-3 bg-gradient-to-t from-slate-900/70 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-between';
+            hoverOverlay.innerHTML = `
+              <span class="text-[11px] sm:text-xs font-semibold text-white truncate pr-2">${fileLabel}</span>
+              <span class="w-7 h-7 rounded-full bg-white/90 text-gray-900 flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
+                </svg>
+              </span>
+            `;
+
+            card.appendChild(img);
+            card.appendChild(offlinePlaceholder);
+            card.appendChild(hoverOverlay);
+
+            card.addEventListener('click', () => {
+              syncVisibleAlbumItems();
+              const idx = visibleAlbumItems.findIndex((item) => item.src === photo.src);
+              if (idx !== -1) {
+                openLightbox(idx);
+              }
+            });
+
+            albumGrid.appendChild(card);
+          });
+
+          syncVisibleAlbumItems();
+
+          albumModal.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeAlbum() {
+          albumModal.classList.add('hidden');
+          if (lightboxModal.classList.contains('hidden')) {
+            document.body.style.overflow = '';
+          }
+        }
+
+        // Bind all triggers to open albums
+        document.querySelectorAll('[data-open-album]').forEach((trigger) => {
+          trigger.addEventListener('click', (e) => {
+            e.preventDefault();
+            const key = trigger.getAttribute('data-open-album');
+            openAlbum(key);
+          });
+
+          trigger.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              const key = trigger.getAttribute('data-open-album');
+              openAlbum(key);
+            }
+          });
+        });
+
+        // Bind modal tabs
+        albumTabButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            openAlbum(btn.dataset.albumTab);
+          });
+        });
+
+        // Close album modal on button or backdrop click
+        if (albumModalClose) {
+          albumModalClose.addEventListener('click', closeAlbum);
+        }
+        if (albumModal) {
+          albumModal.addEventListener('click', (e) => {
+            if (e.target === albumModal) {
+              closeAlbum();
+            }
+          });
+        }
+
+        // ====================================================================
+        // 6. FULLSCREEN LIGHTBOX VIEWER LOGIC
+        // ====================================================================
+        function renderLightboxSlide() {
+          if (visibleAlbumItems.length === 0) return;
+
+          const total = visibleAlbumItems.length;
+          currentLightboxIndex = ((currentLightboxIndex % total) + total) % total;
+          const item = visibleAlbumItems[currentLightboxIndex];
+          const orientationText = item.orientation === 'paisagem' ? 'Paisagem' : 'Retrato';
+
+          lightboxCounter.textContent = `${currentLightboxIndex + 1} / ${total}`;
+          lightboxCaption.textContent = `${item.label} • ${orientationText}`;
+
+          if (item.isOfflinePlaceholder) {
+            lightboxImg.classList.add('hidden');
+            lightboxFallback.classList.remove('hidden');
+            lightboxFallbackName.textContent = item.src;
+            lightboxFallbackMeta.textContent = `Formato ${orientationText}`;
+          } else {
+            lightboxFallback.classList.add('hidden');
+            lightboxImg.classList.remove('hidden');
+            lightboxImg.src = item.src;
+            lightboxImg.alt = item.caption;
+          }
+        }
+
+        function openLightbox(index) {
+          currentLightboxIndex = index;
+          renderLightboxSlide();
+          lightboxModal.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+          lightboxModal.classList.add('hidden');
+          if (albumModal.classList.contains('hidden')) {
+            document.body.style.overflow = '';
+          }
+        }
+
+        function showPrevSlide() {
+          currentLightboxIndex -= 1;
+          renderLightboxSlide();
+        }
+
+        function showNextSlide() {
+          currentLightboxIndex += 1;
+          renderLightboxSlide();
+        }
+
+        if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+        if (lightboxPrev) lightboxPrev.addEventListener('click', showPrevSlide);
+        if (lightboxNext) lightboxNext.addEventListener('click', showNextSlide);
+
+        if (lightboxModal) {
+          lightboxModal.addEventListener('click', (e) => {
+            if (e.target === lightboxModal || e.target === lightboxStage) {
+              closeLightbox();
+            }
+          });
+        }
+
+        // Keyboard Navigation (Escape, ArrowLeft, ArrowRight)
+        document.addEventListener('keydown', (e) => {
+          if (!lightboxModal.classList.contains('hidden')) {
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') showPrevSlide();
+            if (e.key === 'ArrowRight') showNextSlide();
+          } else if (!albumModal.classList.contains('hidden')) {
+            if (e.key === 'Escape') closeAlbum();
+          }
+        });
+
+        // Mobile Touch Swipe Support for Lightbox
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        if (lightboxStage) {
+          lightboxStage.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+          }, { passive: true });
+
+          lightboxStage.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const deltaX = touchEndX - touchStartX;
+            if (Math.abs(deltaX) > 45) {
+              if (deltaX > 0) {
+                showPrevSlide();
+              } else {
+                showNextSlide();
+              }
+            }
+          }, { passive: true });
+        }
+
+        // ====================================================================
+        // 7. REAL-TIME FIREBASE FIRESTORE + HORIZONTAL CAROUSEL TESTIMONIALS
+        // ====================================================================
+        const depoimentoForm = document.getElementById('depoimento-form');
+        const alunoNomeInput = document.getElementById('aluno-nome');
+        const alunoIdadeInput = document.getElementById('aluno-idade');
+        const alunoCursoSelect = document.getElementById('aluno-curso');
+        const alunoTextoInput = document.getElementById('aluno-texto');
+        const charCounterEl = document.getElementById('depoimento-char-counter');
+        const depoimentoSubmitBtn = document.getElementById('depoimento-submit-btn');
+        const depoimentoSubmitLabel = document.getElementById('depoimento-submit-label');
+        const depoimentoErrorEl = document.getElementById('depoimento-error');
+        const depoimentoSuccessEl = document.getElementById('depoimento-success');
+        const depoimentoSuccessTitle = document.getElementById('depoimento-success-title');
+        const depoimentoSuccessDesc = document.getElementById('depoimento-success-desc');
+        const depoimentoWhatsappForward = document.getElementById('depoimento-whatsapp-forward');
+
+        const carouselRegion = document.getElementById('depoimentos-carousel-region');
+        const depoimentosViewport = document.getElementById('depoimentos-viewport');
+        const depoimentosTrack = document.getElementById('depoimentos-track');
+        const depoimentosDots = document.getElementById('depoimentos-dots');
+        const carouselPrevBtn = document.getElementById('carousel-prev-btn');
+        const carouselNextBtn = document.getElementById('carousel-next-btn');
+        const depoimentosEmptyFilterEl = document.getElementById('depoimentos-empty-filter');
+        const depoimentosTotalBadge = document.getElementById('depoimentos-total-badge');
+        const depoimentosSyncBadge = document.getElementById('depoimentos-sync-badge');
+        const depoimentoFilterBtns = document.querySelectorAll('.depoimento-filter-btn');
+
+        let firestoreDepoimentos = [];
+        let activeDepoimentoFilter = 'Todos';
+        let currentSlideIndex = 0;
+        let autoPlayTimer = null;
+        let isCarouselPaused = false;
+        let newlyAddedId = null;
+
+        /**
+         * Local fallback storage helper
+         */
+        function loadFallbackDepoimentos() {
+          try {
+            const raw = localStorage.getItem(DEPOIMENTOS_STORAGE_KEY);
+            if (!raw) return [];
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [];
+          } catch (err) {
+            return [];
+          }
+        }
+
+        function saveFallbackDepoimento(entry) {
+          try {
+            const current = loadFallbackDepoimentos();
+            localStorage.setItem(DEPOIMENTOS_STORAGE_KEY, JSON.stringify([entry, ...current]));
+          } catch (err) {
+            console.warn('Erro ao salvar fallback local:', err);
+          }
+        }
+
+        function escapeHtml(str) {
+          const div = document.createElement('div');
+          div.textContent = str;
+          return div.innerHTML;
+        }
+
+        function getStudentInitials(fullName) {
+          const parts = fullName.trim().split(/\s+/).filter(Boolean);
+          if (parts.length === 0) return 'EM';
+          if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+          return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+        }
+
+        /**
+         * Responsive visible slides per view:
+         * Desktop (>= 1024px): 3 cards side-by-side
+         * Tablet (680px - 1023px): 2 cards side-by-side
+         * Mobile (< 680px): 1 card
+         */
+        function getSlidesPerView() {
+          const w = window.innerWidth;
+          if (w >= 1024) return 3;
+          if (w >= 680) return 2;
+          return 1;
+        }
+
+        function getFilteredDepoimentos() {
+          const fallbackItems = loadFallbackDepoimentos();
+          const allItems = [...firestoreDepoimentos, ...fallbackItems, ...DEPOIMENTOS_INICIAIS];
+
+          if (depoimentosTotalBadge) {
+            depoimentosTotalBadge.textContent = `${allItems.length} ${allItems.length === 1 ? 'depoimento' : 'depoimentos'}`;
+          }
+
+          return activeDepoimentoFilter === 'Todos'
+            ? allItems
+            : allItems.filter((item) => item.curso === activeDepoimentoFilter);
+        }
+
+        /**
+         * Updates horizontal transform position and active dot indicator
+         */
+        function updateCarouselPosition(animate = true) {
+          if (!depoimentosTrack) return;
+
+          const slides = depoimentosTrack.querySelectorAll('.depoimento-slide');
+          const totalSlides = slides.length;
+          const perView = getSlidesPerView();
+          const maxIndex = Math.max(0, totalSlides - perView);
+
+          if (currentSlideIndex > maxIndex) currentSlideIndex = maxIndex;
+          if (currentSlideIndex < 0) currentSlideIndex = 0;
+
+          if (!animate) {
+            depoimentosTrack.style.transition = 'none';
+          } else {
+            depoimentosTrack.style.transition = '';
+          }
+
+          const stepPercent = 100 / perView;
+          depoimentosTrack.style.transform = `translate3d(-${currentSlideIndex * stepPercent}%, 0, 0)`;
+
+          if (!animate) {
+            void depoimentosTrack.offsetWidth;
+            depoimentosTrack.style.transition = '';
+          }
+
+          // Update pagination dots
+          if (depoimentosDots) {
+            const dots = depoimentosDots.querySelectorAll('button');
+            dots.forEach((dot, idx) => {
+              const isActive = idx === currentSlideIndex;
+              dot.classList.toggle('w-7', isActive);
+              dot.classList.toggle('bg-ebenezer-blue', isActive);
+              dot.classList.toggle('w-2.5', !isActive);
+              dot.classList.toggle('bg-slate-300', !isActive);
+              dot.classList.toggle('hover:bg-slate-400', !isActive);
+              dot.setAttribute('aria-selected', String(isActive));
+            });
+          }
+
+          const hasMultiplePages = maxIndex > 0;
+          if (carouselPrevBtn) {
+            carouselPrevBtn.disabled = !hasMultiplePages;
+            carouselPrevBtn.classList.toggle('opacity-40', !hasMultiplePages);
+            carouselPrevBtn.classList.toggle('cursor-not-allowed', !hasMultiplePages);
+          }
+          if (carouselNextBtn) {
+            carouselNextBtn.disabled = !hasMultiplePages;
+            carouselNextBtn.classList.toggle('opacity-40', !hasMultiplePages);
+            carouselNextBtn.classList.toggle('cursor-not-allowed', !hasMultiplePages);
+          }
+        }
+
+        function goToNextSlide() {
+          const totalSlides = depoimentosTrack ? depoimentosTrack.querySelectorAll('.depoimento-slide').length : 0;
+          const perView = getSlidesPerView();
+          const maxIndex = Math.max(0, totalSlides - perView);
+          if (maxIndex === 0) return;
+
+          currentSlideIndex = currentSlideIndex >= maxIndex ? 0 : currentSlideIndex + 1;
+          updateCarouselPosition(true);
+        }
+
+        function goToPrevSlide() {
+          const totalSlides = depoimentosTrack ? depoimentosTrack.querySelectorAll('.depoimento-slide').length : 0;
+          const perView = getSlidesPerView();
+          const maxIndex = Math.max(0, totalSlides - perView);
+          if (maxIndex === 0) return;
+
+          currentSlideIndex = currentSlideIndex <= 0 ? maxIndex : currentSlideIndex - 1;
+          updateCarouselPosition(true);
+        }
+
+        function startCarouselAutoPlay() {
+          stopCarouselAutoPlay();
+          autoPlayTimer = window.setInterval(() => {
+            if (!isCarouselPaused && document.visibilityState === 'visible') {
+              goToNextSlide();
+            }
+          }, 5000);
+        }
+
+        function stopCarouselAutoPlay() {
+          if (autoPlayTimer) {
+            clearInterval(autoPlayTimer);
+            autoPlayTimer = null;
+          }
+        }
+
+        /**
+         * Renders all filtered testimonial slides into the horizontal track and builds pagination dots
+         */
+        function renderDepoimentosCarousel() {
+          if (!depoimentosTrack) return;
+
+          const filteredItems = getFilteredDepoimentos();
+          depoimentosTrack.innerHTML = '';
+          if (depoimentosDots) depoimentosDots.innerHTML = '';
+
+          if (filteredItems.length === 0) {
+            if (depoimentosViewport) depoimentosViewport.classList.add('hidden');
+            if (depoimentosEmptyFilterEl) depoimentosEmptyFilterEl.classList.remove('hidden');
+            return;
+          }
+
+          if (depoimentosViewport) depoimentosViewport.classList.remove('hidden');
+          if (depoimentosEmptyFilterEl) depoimentosEmptyFilterEl.classList.add('hidden');
+
+          filteredItems.forEach((item, idx) => {
+            const isBlueAccent = idx % 2 === 0;
+            const initials = getStudentInitials(item.nome);
+            const safeName = escapeHtml(item.nome);
+            const safeCurso = escapeHtml(item.curso);
+            const safeAge = Number(item.idade);
+            const safeQuote = escapeHtml(item.depoimento);
+            const isNewlyPublished = item.id === newlyAddedId;
+
+            const slide = document.createElement('div');
+            slide.className = 'depoimento-slide shrink-0 w-full min-[680px]:w-1/2 lg:w-1/3 px-2.5 sm:px-3 flex';
+
+            slide.innerHTML = `
+              <article class="relative w-full bg-white rounded-3xl border ${isNewlyPublished ? 'border-ebenezer-blue ring-2 ring-ebenezer-blue/20' : 'border-slate-200/90'} shadow-studio hover:shadow-studio-hover hover:border-ebenezer-blue/35 p-6 sm:p-7 flex flex-col justify-between transition-all duration-300">
+                <!-- Decorative Quote Mark -->
+                <svg class="w-9 h-9 text-slate-100 absolute top-5 right-6 pointer-events-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                </svg>
+
+                <div>
+                  <div class="flex items-center gap-3.5 min-w-0 mb-4">
+                    <!-- Student Initials Avatar -->
+                    <div class="w-12 h-12 rounded-2xl ${isBlueAccent ? 'bg-ebenezer-blue text-white' : 'bg-ebenezer-red text-white'} font-display font-extrabold text-base flex items-center justify-center shrink-0 shadow-2xs">
+                      ${initials}
+                    </div>
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <h4 class="font-display font-bold text-base sm:text-lg text-gray-900 truncate">
+                          ${safeName}
+                        </h4>
+                        <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-gray-700 text-xs font-semibold">
+                          ${safeAge} anos
+                        </span>
+                      </div>
+                      <div class="flex items-center gap-2 flex-wrap mt-1">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${isBlueAccent ? 'bg-ebenezer-blueLight text-ebenezer-blue' : 'bg-ebenezer-redLight text-ebenezer-red'}">
+                          ${safeCurso}
+                        </span>
+                        ${isNewlyPublished ? '<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">Novo</span>' : ''}
+                      </div>
+                    </div>
+                  </div>
+
+                  <p class="text-sm sm:text-base text-gray-700 leading-relaxed mb-5">
+                    “${safeQuote}”
+                  </p>
+                </div>
+
+                <!-- Card Footer with 5 Stars -->
+                <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between">
+                  <div class="flex items-center gap-0.5 text-amber-400" aria-label="Avaliação 5 de 5 estrelas">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  </div>
+                  <span class="text-[11px] font-semibold text-slate-400">
+                    Aluno Ebenezer Music
+                  </span>
+                </div>
+              </article>
+            `;
+
+            depoimentosTrack.appendChild(slide);
+          });
+
+          // Build pagination dots based on current responsive viewport
+          if (depoimentosDots) {
+            const perView = getSlidesPerView();
+            const totalDots = Math.max(1, filteredItems.length - perView + 1);
+            for (let i = 0; i < totalDots; i += 1) {
+              const dot = document.createElement('button');
+              dot.type = 'button';
+              dot.setAttribute('aria-label', `Ir para depoimento ${i + 1}`);
+              dot.className = 'h-2.5 rounded-full transition-all duration-300';
+              dot.addEventListener('click', () => {
+                currentSlideIndex = i;
+                updateCarouselPosition(true);
+                startCarouselAutoPlay();
+              });
+              depoimentosDots.appendChild(dot);
+            }
+          }
+
+          updateCarouselPosition(false);
+        }
+
+        // Carousel Prev/Next Buttons
+        if (carouselPrevBtn) {
+          carouselPrevBtn.addEventListener('click', () => {
+            goToPrevSlide();
+            startCarouselAutoPlay();
+          });
+        }
+        if (carouselNextBtn) {
+          carouselNextBtn.addEventListener('click', () => {
+            goToNextSlide();
+            startCarouselAutoPlay();
+          });
+        }
+
+        // Pause Auto-Play on Hover / Focus / Touch
+        if (carouselRegion) {
+          carouselRegion.addEventListener('mouseenter', () => { isCarouselPaused = true; });
+          carouselRegion.addEventListener('mouseleave', () => { isCarouselPaused = false; });
+          carouselRegion.addEventListener('focusin', () => { isCarouselPaused = true; });
+          carouselRegion.addEventListener('focusout', () => { isCarouselPaused = false; });
+        }
+
+        // Touch & Mouse Drag Swipe on Horizontal Carousel Track
+        if (depoimentosTrack) {
+          let dragStartX = 0;
+          let isPointerDown = false;
+
+          depoimentosTrack.addEventListener('touchstart', (e) => {
+            dragStartX = e.changedTouches[0].screenX;
+            isCarouselPaused = true;
+          }, { passive: true });
+
+          depoimentosTrack.addEventListener('touchend', (e) => {
+            const deltaX = e.changedTouches[0].screenX - dragStartX;
+            if (Math.abs(deltaX) > 42) {
+              if (deltaX > 0) goToPrevSlide();
+              else goToNextSlide();
+            }
+            isCarouselPaused = false;
+            startCarouselAutoPlay();
+          }, { passive: true });
+
+          depoimentosTrack.addEventListener('mousedown', (e) => {
+            isPointerDown = true;
+            dragStartX = e.clientX;
+            depoimentosTrack.classList.add('is-dragging');
+          });
+
+          window.addEventListener('mouseup', (e) => {
+            if (!isPointerDown) return;
+            isPointerDown = false;
+            depoimentosTrack.classList.remove('is-dragging');
+            const deltaX = e.clientX - dragStartX;
+            if (Math.abs(deltaX) > 48) {
+              if (deltaX > 0) goToPrevSlide();
+              else goToNextSlide();
+            }
+          });
+        }
+
+        // Rebuild dots & clamp index on viewport resize
+        let resizeDebounce = null;
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeDebounce);
+          resizeDebounce = setTimeout(() => {
+            renderDepoimentosCarousel();
+          }, 150);
+        });
+
+        // Real-Time Cloud Firestore Subscription (`onSnapshot` on collection "depoimentos")
+        if (db) {
+          try {
+            const depoimentosQuery = query(
+              collection(db, 'depoimentos'),
+              orderBy('createdAt', 'desc')
+            );
+
+            onSnapshot(
+              depoimentosQuery,
+              (snapshot) => {
+                firestoreDepoimentos = snapshot.docs.map((docSnap) => {
+                  const data = docSnap.data();
+                  return {
+                    id: docSnap.id,
+                    nome: data.nome || 'Aluno',
+                    idade: Number(data.idade) || 18,
+                    curso: data.curso || 'Violão',
+                    depoimento: data.depoimento || '',
+                    source: 'firestore'
+                  };
+                });
+
+                if (depoimentosSyncBadge) {
+                  depoimentosSyncBadge.innerHTML = `
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Ao vivo • Nuvem</span>
+                  `;
+                }
+
+                renderDepoimentosCarousel();
+              },
+              (snapshotErr) => {
+                console.warn('Firestore aguardando ativação/regras:', snapshotErr);
+                if (depoimentosSyncBadge) {
+                  depoimentosSyncBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold';
+                  depoimentosSyncBadge.innerHTML = `
+                    <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                    <span>Modo Local</span>
+                  `;
+                }
+              }
+            );
+          } catch (queryErr) {
+            console.warn('Erro ao conectar listener do Firestore:', queryErr);
+          }
+        }
+
+        // Live character counter on Depoimento textarea
+        if (alunoTextoInput && charCounterEl) {
+          alunoTextoInput.addEventListener('input', () => {
+            const len = alunoTextoInput.value.length;
+            charCounterEl.textContent = `${len} / 320`;
+            charCounterEl.classList.toggle('text-ebenezer-red', len >= 300);
+            charCounterEl.classList.toggle('text-slate-400', len < 300);
+          });
+        }
+
+        // Course Filter Buttons
+        depoimentoFilterBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeDepoimentoFilter = btn.getAttribute('data-depoimento-filter') || 'Todos';
+            currentSlideIndex = 0;
+            depoimentoFilterBtns.forEach((b) => {
+              const isSelected = b === btn;
+              b.classList.toggle('bg-ebenezer-blue', isSelected);
+              b.classList.toggle('text-white', isSelected);
+              b.classList.toggle('bg-slate-100', !isSelected);
+              b.classList.toggle('text-gray-700', !isSelected);
+              b.classList.toggle('hover:bg-slate-200', !isSelected);
+            });
+            renderDepoimentosCarousel();
+            startCarouselAutoPlay();
+          });
+        });
+
+        // Handle Testimonial Form Submission -> Saves Directly to Firebase Firestore
+        if (depoimentoForm) {
+          depoimentoForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const nome = (alunoNomeInput.value || '').trim();
+            const idade = parseInt(alunoIdadeInput.value, 10);
+            const curso = (alunoCursoSelect.value || '').trim();
+            const texto = (alunoTextoInput.value || '').trim();
+
+            if (!nome || Number.isNaN(idade) || idade < 4 || idade > 100 || !curso || !texto) {
+              depoimentoErrorEl.textContent = 'Por favor, preencha seu nome, uma idade válida (entre 4 e 100 anos), o curso realizado e o seu depoimento.';
+              depoimentoErrorEl.classList.remove('hidden');
+              depoimentoSuccessEl.classList.add('hidden');
+              return;
+            }
+
+            depoimentoErrorEl.classList.add('hidden');
+
+            if (depoimentoSubmitBtn) depoimentoSubmitBtn.disabled = true;
+            if (depoimentoSubmitLabel) depoimentoSubmitLabel.textContent = 'Publicando...';
+
+            let publishedInCloud = false;
+
+            try {
+              if (db) {
+                const docRef = await addDoc(collection(db, 'depoimentos'), {
+                  nome,
+                  idade,
+                  curso,
+                  depoimento: texto,
+                  createdAt: serverTimestamp()
+                });
+                newlyAddedId = docRef.id;
+                publishedInCloud = true;
+              }
+            } catch (writeErr) {
+              console.warn('Erro ao enviar ao Firestore, salvando localmente como fallback:', writeErr);
+            }
+
+            if (!publishedInCloud) {
+              const fallbackId = `local-${Date.now()}`;
+              newlyAddedId = fallbackId;
+              saveFallbackDepoimento({
+                id: fallbackId,
+                nome,
+                idade,
+                curso,
+                depoimento: texto,
+                source: 'local'
+              });
+            }
+
+            // Reset filter to "Todos" and jump carousel to slide 0 so the student sees their new card immediately
+            activeDepoimentoFilter = 'Todos';
+            currentSlideIndex = 0;
+            depoimentoFilterBtns.forEach((b) => {
+              const isTodos = b.getAttribute('data-depoimento-filter') === 'Todos';
+              b.classList.toggle('bg-ebenezer-blue', isTodos);
+              b.classList.toggle('text-white', isTodos);
+              b.classList.toggle('bg-slate-100', !isTodos);
+              b.classList.toggle('text-gray-700', !isTodos);
+            });
+
+            renderDepoimentosCarousel();
+            startCarouselAutoPlay();
+
+            // Build formatted WhatsApp forwarding link (5531999218261)
+            const whatsappMsg = `Olá, Escola de Música Ebenezer Music! Acabei de publicar meu depoimento no site:\n\n• Nome: ${nome}\n• Idade: ${idade} anos\n• Curso: ${curso}\n• Depoimento: "${texto}"`;
+            if (depoimentoWhatsappForward) {
+              depoimentoWhatsappForward.href = `https://wa.me/5531999218261?text=${encodeURIComponent(whatsappMsg)}`;
+            }
+
+            if (depoimentoSuccessTitle && depoimentoSuccessDesc) {
+              if (publishedInCloud) {
+                depoimentoSuccessTitle.textContent = 'Depoimento publicado ao vivo com sucesso!';
+                depoimentoSuccessDesc.textContent = 'Seu relato já está no carrossel acima e visível para todos que acessarem o site da escola.';
+              } else {
+                depoimentoSuccessTitle.textContent = 'Depoimento registrado no carrossel!';
+                depoimentoSuccessDesc.textContent = 'Seu depoimento já aparece no carrossel acima. Você também pode enviá-lo pelo WhatsApp da escola.';
+              }
+            }
+
+            // Reset form & counter and show confirmation banner
+            depoimentoForm.reset();
+            if (charCounterEl) {
+              charCounterEl.textContent = '0 / 320';
+              charCounterEl.classList.remove('text-ebenezer-red');
+              charCounterEl.classList.add('text-slate-400');
+            }
+            depoimentoSuccessEl.classList.remove('hidden');
+
+            if (depoimentoSubmitBtn) depoimentoSubmitBtn.disabled = false;
+            if (depoimentoSubmitLabel) depoimentoSubmitLabel.textContent = 'Publicar Depoimento';
+
+            // Smoothly scroll up to show the newly published card at the front of the carousel
+            if (carouselRegion) {
+              carouselRegion.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          });
+        }
+
+        // Initial render of horizontal carousel & start 5s auto-play
+        renderDepoimentosCarousel();
+        startCarouselAutoPlay();
+      } catch (err) {
+        console.error('Erro na inicialização da interface:', err);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
