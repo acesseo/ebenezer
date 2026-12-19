@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-19T17:33:00.000Z",
+  "albums": {
+    "bateria": {
+      "title": "Bateria",
+      "prefix": "bateria",
+      "photos": []
+    },
+    "vocal": {
+      "title": "Técnica Vocal",
+      "prefix": "vocal",
+      "photos": []
+    },
+    "guitarra": {
+      "title": "Guitarra",
+      "prefix": "guitarra",
+      "photos": [
+        "fotos/guitarra/guitarra1.jpeg",
+        "fotos/guitarra/guitarra2.jpeg",
+        "fotos/guitarra/guitarra3.jpeg",
+        "fotos/guitarra/guitarra4.jpeg",
+        "fotos/guitarra/guitarra5.jpeg"
+      ]
+    },
+    "violao": {
+      "title": "Violão",
+      "prefix": "violao",
+      "photos": [
+        "fotos/violao/violao1.jpeg",
+        "fotos/violao/violao2.jpeg",
+        "fotos/violao/violao3.jpeg",
+        "fotos/violao/violao4.jpeg",
+        "fotos/violao/violao5.jpeg",
+        "fotos/violao/violao6.jpeg",
+        "fotos/violao/violao7.jpeg",
+        "fotos/violao/violao8.jpeg",
+        "fotos/violao/violao9.jpeg",
+        "fotos/violao/violao10.jpeg",
+        "fotos/violao/violao11.jpeg",
+        "fotos/violao/violao12.jpeg"
+      ]
+    },
+    "violino": {
+      "title": "Violino",
+      "prefix": "violino",
+      "photos": []
+    },
+    "teclado": {
+      "title": "Teclado",
+      "prefix": "teclado",
+      "photos": [
+        "fotos/teclado/teclado1.jpeg",
+        "fotos/teclado/teclado2.jpeg",
+        "fotos/teclado/teclado3.jpeg",
+        "fotos/teclado/teclado4.jpeg",
+        "fotos/teclado/teclado5.jpeg",
+        "fotos/teclado/teclado6.jpeg",
+        "fotos/teclado/teclado7.jpeg",
+        "fotos/teclado/teclado8.jpeg",
+        "fotos/teclado/teclado9.jpeg",
+        "fotos/teclado/teclado10.jpeg",
+        "fotos/teclado/teclado11.jpeg",
+        "fotos/teclado/teclado12.jpeg",
+        "fotos/teclado/teclado13.jpeg",
+        "fotos/teclado/teclado14.jpeg"
+      ]
+    },
+    "baixo": {
+      "title": "Baixo",
+      "prefix": "baixo",
+      "photos": []
+    }
+  }
+}
