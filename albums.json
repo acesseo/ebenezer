@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T00:19:04.239Z",
+  "updatedAt": "2026-12-22T00:41:04.929Z",
   "albums": {
     "bateria": {
       "title": "Bateria",
@@ -46,7 +46,8 @@
       "prefix": "violino",
       "photos": [
         "fotos/violino/violino2.jpeg",
-        "fotos/violino/violino3.jpeg"
+        "fotos/violino/violino3.jpeg",
+        "fotos/violino/violino4.jpeg"
       ]
     },
     "teclado": {
