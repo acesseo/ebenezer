@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T01:47:19.632Z",
+  "updatedAt": "2026-12-22T01:48:32.774Z",
   "albums": {
     "bateria": {
       "title": "Bateria",
@@ -78,7 +78,8 @@
       "photos": [
         "fotos/baixo/baixo1.jpeg",
         "fotos/baixo/baixo2.jpeg",
-        "fotos/baixo/baixo3.jpeg"
+        "fotos/baixo/baixo3.jpeg",
+        "fotos/baixo/baixo4.jpeg"
       ]
     }
   }
